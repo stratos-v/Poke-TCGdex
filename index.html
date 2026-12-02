@@ -1,0 +1,1753 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Poke-TCGdex</title>
+        <link rel="stylesheet" href="./assets/css/style.css">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+    </head>
+
+    <body>
+
+        <div popover>
+            <div class="popoverImg"></div>
+            <div class="popoverMenu">
+                <h1 class="popoverTitle"></h1>
+                <input type="file" class="uploadImg" accept="image/*" id="file" style="display: none;" onchange="loadFile(event)">
+                <button class="uploadBtn"><label for="file">Upload Image</label></button>
+                <button class="removeCard">Remove Card</button>
+                <button class="closeMenu">Close</button>
+            </div>
+        </div>
+
+        <div class="pIndicator"></div>
+
+        <div class="center">
+    
+            <button id="left" class="pageFlip">
+                <img src="./assets/img/arrowleft.png" alt="left arrow" style="width: 100%; height: 100%;">
+            </button>
+
+            <div class="binder">
+                <div id="cover" class="pages">
+                    <div class="front">
+                        <h1>Poke-TCGdex</h1>
+                        <div id="front0" class="front-cards"></div>
+                    </div>
+                    <div class="back">
+                        <div id="back0" class="back-cards"></div>
+                    </div>
+                </div>
+                <!--Page 1-->
+                <div id="page1" class="pages">
+                    <div class="front">
+                        <div id="front1" class="front-cards">
+                            <button id="pocket1" class="pocket"></button>
+                            <button id="pocket2" class="pocket"></button>
+                            <button id="pocket3" class="pocket"></button>
+                            <button id="pocket4" class="pocket"></button>
+                            <button id="pocket5" class="pocket"></button>
+                            <button id="pocket6" class="pocket"></button>
+                            <button id="pocket7" class="pocket"></button>
+                            <button id="pocket8" class="pocket"></button>
+                            <button id="pocket9" class="pocket"></button>
+                        </div>
+                    </div>
+                    <div class="back">
+                        <div id="back1" class="back-cards">
+                            <button id="pocket10" class="pocket"></button>
+                            <button id="pocket11" class="pocket"></button>
+                            <button id="pocket12" class="pocket"></button>
+                            <button id="pocket13" class="pocket"></button>
+                            <button id="pocket14" class="pocket"></button>
+                            <button id="pocket15" class="pocket"></button>
+                            <button id="pocket16" class="pocket"></button>
+                            <button id="pocket17" class="pocket"></button>
+                            <button id="pocket18" class="pocket"></button>
+                        </div>
+                    </div>
+                </div>
+                <!--Page 2-->
+                <div id="page2" class="pages">
+                    <div class="front">
+                        <div id="front2" class="front-cards">
+                            <button id="pocket19" class="pocket"></button>
+                            <button id="pocket20" class="pocket"></button>
+                            <button id="pocket21" class="pocket"></button>
+                            <button id="pocket22" class="pocket"></button>
+                            <button id="pocket23" class="pocket"></button>
+                            <button id="pocket24" class="pocket"></button>
+                            <button id="pocket25" class="pocket"></button>
+                            <button id="pocket26" class="pocket"></button>
+                            <button id="pocket27" class="pocket"></button>
+                        </div>
+                    </div>
+                    <div class="back">
+                        <div id="back2" class="back-cards">
+                            <button id="pocket28" class="pocket"></button>
+                            <button id="pocket29" class="pocket"></button>
+                            <button id="pocket30" class="pocket"></button>
+                            <button id="pocket31" class="pocket"></button>
+                            <button id="pocket32" class="pocket"></button>
+                            <button id="pocket33" class="pocket"></button>
+                            <button id="pocket34" class="pocket"></button>
+                            <button id="pocket35" class="pocket"></button>
+                            <button id="pocket36" class="pocket"></button>
+                        </div>
+                    </div>
+                </div>
+                <!--Page 3-->
+                <div id="page3" class="pages">
+                    <div class="front">
+                        <div id="front3" class="front-cards">
+                            <button id="pocket37" class="pocket"></button>
+                            <button id="pocket38" class="pocket"></button>
+                            <button id="pocket39" class="pocket"></button>
+                            <button id="pocket40" class="pocket"></button>
+                            <button id="pocket41" class="pocket"></button>
+                            <button id="pocket42" class="pocket"></button>
+                            <button id="pocket43" class="pocket"></button>
+                            <button id="pocket44" class="pocket"></button>
+                            <button id="pocket45" class="pocket"></button>
+                        </div>
+                    </div>
+                    <div class="back">
+                        <div id="back3" class="back-cards">
+                            <button id="pocket46" class="pocket"></button>
+                            <button id="pocket47" class="pocket"></button>
+                            <button id="pocket48" class="pocket"></button>
+                            <button id="pocket49" class="pocket"></button>
+                            <button id="pocket50" class="pocket"></button>
+                            <button id="pocket51" class="pocket"></button>
+                            <button id="pocket52" class="pocket"></button>
+                            <button id="pocket53" class="pocket"></button>
+                            <button id="pocket54" class="pocket"></button>
+                        </div>
+                    </div>
+                </div>
+                <!--Page 4-->
+                <div id="page4" class="pages">
+                    <div class="front">
+                        <div id="front4" class="front-cards">
+                            <button id="pocket55" class="pocket"></button>
+                            <button id="pocket56" class="pocket"></button>
+                            <button id="pocket57" class="pocket"></button>
+                            <button id="pocket58" class="pocket"></button>
+                            <button id="pocket59" class="pocket"></button>
+                            <button id="pocket60" class="pocket"></button>
+                            <button id="pocket61" class="pocket"></button>
+                            <button id="pocket62" class="pocket"></button>
+                            <button id="pocket63" class="pocket"></button>
+                        </div>
+                    </div>
+                    <div class="back">
+                        <div id="back4" class="back-cards">
+                            <button id="pocket64" class="pocket"></button>
+                            <button id="pocket65" class="pocket"></button>
+                            <button id="pocket66" class="pocket"></button>
+                            <button id="pocket67" class="pocket"></button>
+                            <button id="pocket68" class="pocket"></button>
+                            <button id="pocket69" class="pocket"></button>
+                            <button id="pocket70" class="pocket"></button>
+                            <button id="pocket71" class="pocket"></button>
+                            <button id="pocket72" class="pocket"></button>
+                        </div>
+                    </div>
+                </div>
+                <!--Page 5-->
+                <div id="page5" class="pages">
+                    <div class="front">
+                        <div id="front5" class="front-cards">
+                            <button id="pocket73" class="pocket"></button>
+                            <button id="pocket74" class="pocket"></button>
+                            <button id="pocket75" class="pocket"></button>
+                            <button id="pocket76" class="pocket"></button>
+                            <button id="pocket77" class="pocket"></button>
+                            <button id="pocket78" class="pocket"></button>
+                            <button id="pocket79" class="pocket"></button>
+                            <button id="pocket80" class="pocket"></button>
+                            <button id="pocket81" class="pocket"></button>
+                        </div>
+                    </div>
+                    <div class="back">
+                        <div id="back5" class="back-cards">
+                            <button id="pocket82" class="pocket"></button>
+                            <button id="pocket83" class="pocket"></button>
+                            <button id="pocket84" class="pocket"></button>
+                            <button id="pocket85" class="pocket"></button>
+                            <button id="pocket86" class="pocket"></button>
+                            <button id="pocket87" class="pocket"></button>
+                            <button id="pocket88" class="pocket"></button>
+                            <button id="pocket89" class="pocket"></button>
+                            <button id="pocket90" class="pocket"></button>
+                        </div>
+                    </div>
+                </div>
+                <!--Page 6-->
+                <div id="page6" class="pages">
+                    <div class="front">
+                        <div id="front6" class="front-cards">
+                            <button id="pocket91" class="pocket"></button>
+                            <button id="pocket92" class="pocket"></button>
+                            <button id="pocket93" class="pocket"></button>
+                            <button id="pocket94" class="pocket"></button>
+                            <button id="pocket95" class="pocket"></button>
+                            <button id="pocket96" class="pocket"></button>
+                            <button id="pocket97" class="pocket"></button>
+                            <button id="pocket98" class="pocket"></button>
+                            <button id="pocket99" class="pocket"></button>
+                        </div>
+                    </div>
+                    <div class="back">
+                        <div id="back6" class="back-cards">
+                            <button id="pocket100" class="pocket"></button>
+                            <button id="pocket101" class="pocket"></button>
+                            <button id="pocket102" class="pocket"></button>
+                            <button id="pocket103" class="pocket"></button>
+                            <button id="pocket104" class="pocket"></button>
+                            <button id="pocket105" class="pocket"></button>
+                            <button id="pocket106" class="pocket"></button>
+                            <button id="pocket107" class="pocket"></button>
+                            <button id="pocket108" class="pocket"></button>
+                        </div>
+                    </div>
+                </div>
+                <!--Page 7-->
+                <div id="page7" class="pages">
+                    <div class="front">
+                        <div id="front7" class="front-cards">
+                            <button id="pocket109" class="pocket"></button>
+                            <button id="pocket110" class="pocket"></button>
+                            <button id="pocket111" class="pocket"></button>
+                            <button id="pocket112" class="pocket"></button>
+                            <button id="pocket113" class="pocket"></button>
+                            <button id="pocket114" class="pocket"></button>
+                            <button id="pocket115" class="pocket"></button>
+                            <button id="pocket116" class="pocket"></button>
+                            <button id="pocket117" class="pocket"></button>
+                        </div>
+                    </div>
+                    <div class="back">
+                        <div id="back7" class="back-cards">
+                            <button id="pocket118" class="pocket"></button>
+                            <button id="pocket119" class="pocket"></button>
+                            <button id="pocket120" class="pocket"></button>
+                            <button id="pocket121" class="pocket"></button>
+                            <button id="pocket122" class="pocket"></button>
+                            <button id="pocket123" class="pocket"></button>
+                            <button id="pocket124" class="pocket"></button>
+                            <button id="pocket125" class="pocket"></button>
+                            <button id="pocket126" class="pocket"></button>
+                        </div>
+                    </div>
+                </div>
+                <!--Page 8-->
+                <div id="page8" class="pages">
+                    <div class="front">
+                        <div id="front8" class="front-cards">
+                            <button id="pocket127" class="pocket"></button>
+                            <button id="pocket128" class="pocket"></button>
+                            <button id="pocket129" class="pocket"></button>
+                            <button id="pocket130" class="pocket"></button>
+                            <button id="pocket131" class="pocket"></button>
+                            <button id="pocket132" class="pocket"></button>
+                            <button id="pocket133" class="pocket"></button>
+                            <button id="pocket134" class="pocket"></button>
+                            <button id="pocket135" class="pocket"></button>
+                        </div>
+                    </div>
+                    <div class="back">
+                        <div id="back8" class="back-cards">
+                            <button id="pocket136" class="pocket"></button>
+                            <button id="pocket137" class="pocket"></button>
+                            <button id="pocket138" class="pocket"></button>
+                            <button id="pocket139" class="pocket"></button>
+                            <button id="pocket140" class="pocket"></button>
+                            <button id="pocket141" class="pocket"></button>
+                            <button id="pocket142" class="pocket"></button>
+                            <button id="pocket143" class="pocket"></button>
+                            <button id="pocket144" class="pocket"></button>
+                        </div>
+                    </div>
+                </div>
+                <!--Page 9-->
+                <div id="page9" class="pages">
+                    <div class="front">
+                        <div id="front9" class="front-cards">
+                            <button id="pocket145" class="pocket">Zapdos<br>#145</button>
+                            <button id="pocket146" class="pocket">Moltres<br>#146</button>
+                            <button id="pocket147" class="pocket">Dratini<br>#147</button>
+                            <button id="pocket148" class="pocket">Dragonair<br>#148</button>
+                            <button id="pocket149" class="pocket">Dragonite<br>#149</button>
+                            <button id="pocket150" class="pocket">Mewtwo<br>#150</button>
+                            <button id="pocket151" class="pocket">Mew<br>#151</button>
+                        </div>
+                    </div>
+                        <div class="back">
+                            <div id="back9" class="back-cards">
+                                <button id="pocket152" class="pocket">Chikorita<br>#152</button>
+                                <button id="pocket153" class="pocket">Bayleef<br>#153</button>
+                                <button id="pocket154" class="pocket">Meganium<br>#154</button>
+                                <button id="pocket155" class="pocket">Cyndaquil<br>#155</button>
+                                <button id="pocket156" class="pocket">Quilava<br>#156</button>
+                                <button id="pocket157" class="pocket">Typhlosion<br>#157</button>
+                                <button id="pocket158" class="pocket">Totodile<br>#158</button>
+                                <button id="pocket159" class="pocket">Croconaw<br>#159</button>
+                                <button id="pocket160" class="pocket">Feraligatr<br>#160</button>
+                            </div>
+                        </div>
+                    </div>
+                    <!--Page 10-->
+                    <div id="page10" class="pages">
+                        <div class="front">
+                            <div id="front10" class="front-cards">
+                                <button id="pocket161" class="pocket">Sentret<br>#161</button>
+                                <button id="pocket162" class="pocket">Furret<br>#162</button>
+                                <button id="pocket163" class="pocket">Hoothoot<br>#163</button>
+                                <button id="pocket164" class="pocket">Noctowl<br>#164</button>
+                                <button id="pocket165" class="pocket">Ledyba<br>#165</button>
+                                <button id="pocket166" class="pocket">Ledian<br>#166</button>
+                                <button id="pocket167" class="pocket">Spinarak<br>#167</button>
+                                <button id="pocket168" class="pocket">Ariados<br>#168</button>
+                                <button id="pocket169" class="pocket">Crobat<br>#169</button>
+                            </div>
+                        </div>
+                        <div class="back">
+                            <div id="back10" class="back-cards">
+                                <button id="pocket170" class="pocket">Chinchou<br>#170</button>
+                                <button id="pocket171" class="pocket">Lanturn<br>#171</button>
+                                <button id="pocket172" class="pocket">Pichu<br>#172</button>
+                                <button id="pocket173" class="pocket">Cleffa<br>#173</button>
+                                <button id="pocket174" class="pocket">Igglybuff<br>#174</button>
+                                <button id="pocket175" class="pocket">Togepi<br>#175</button>
+                                <button id="pocket176" class="pocket">Togetic<br>#176</button>
+                                <button id="pocket177" class="pocket">Natu<br>#177</button>
+                                <button id="pocket178" class="pocket">Xatu<br>#178</button>
+                            </div>
+                        </div>
+                    </div>
+                    <!--Page 11-->
+                    <div id="page11" class="pages">
+                        <div class="front">
+                            <div id="front11" class="front-cards">
+                                <button id="pocket179" class="pocket"> Mareep<br>#179</button>
+                                <button id="pocket180" class="pocket">Flaaffy<br>#180</button>
+                                <button id="pocket181" class="pocket">Ampharos<br>#181</button>
+                                <button id="pocket182" class="pocket">Bellossom<br>#182</button>
+                                <button id="pocket183" class="pocket">Marill<br>#183</button>
+                                <button id="pocket184" class="pocket">Azumarill<br>#184</button>
+                                <button id="pocket185" class="pocket">Sudowoodo<br>#185</button>
+                                <button id="pocket186" class="pocket">Politoed<br>#186</button>
+                                <button id="pocket187" class="pocket">Hoppip<br>#187</button>
+                            </div>
+                        </div>
+                        <div class="back">
+                            <div id="back11" class="back-cards">
+                                <button id="pocket188" class="pocket">Skiploom<br>#188</button>
+                                <button id="pocket189" class="pocket">Jumpluff<br>#189</button>
+                                <button id="pocket190" class="pocket">Aipom<br>#190</button>
+                                <button id="pocket191" class="pocket">Sunkern<br>#191</button>
+                                <button id="pocket192" class="pocket">Sunflora<br>#192</button>
+                                <button id="pocket193" class="pocket">Yanma<br>#193</button>
+                                <button id="pocket194" class="pocket">Wooper<br>#194</button>
+                                <button id="pocket195" class="pocket">Quagsire<br>#195</button>
+                                <button id="pocket196" class="pocket">Espeon<br>#196</button>
+                            </div>
+                        </div>
+                    </div>
+                    <!--Page 12-->
+                    <div id="page12" class="pages">
+                        <div class="front">
+                            <div id="front12" class="front-cards">
+                                <button id="pocket197" class="pocket">Umbreon<br>#197</button>
+                                <button id="pocket198" class="pocket">Murkrow<br>#198</button>
+                                <button id="pocket199" class="pocket">Slowking<br>#199</button>
+                                <button id="pocket200" class="pocket">Misdreavus<br>#200</button>
+                                <button id="pocket201" class="pocket">Unown<br>#201</button>
+                                <button id="pocket202" class="pocket">Wobbuffet<br>#202</button>
+                                <button id="pocket203" class="pocket">Girafarig<br>#203</button>
+                                <button id="pocket204" class="pocket">Pineco<br>#204</button>
+                                <button id="pocket205" class="pocket">Forretress<br>#205</button>
+                            </div>
+                        </div>
+                        <div class="back">
+                            <div id="back12" class="back-cards">
+                                <button id="pocket206" class="pocket">Dunsparce<br>#206</button>
+                                <button id="pocket207" class="pocket">Gligar<br>#207</button>
+                                <button id="pocket208" class="pocket">Steelix<br>#208</button>
+                                <button id="pocket209" class="pocket">Snubull<br>#209</button>
+                                <button id="pocket210" class="pocket">Granbull<br>#210</button>
+                                <button id="pocket211" class="pocket">Qwilfish<br>#211</button>
+                                <button id="pocket212" class="pocket">Scizor<br>#212</button>
+                                <button id="pocket213" class="pocket">Shuckle<br>#213</button>
+                                <button id="pocket214" class="pocket">Heracross<br>#214</button>
+                            </div>
+                        </div>
+                    </div>
+                    <!--Page 13-->
+                    <div id="page13" class="pages">
+                        <div class="front">
+                            <div id="front13" class="front-cards">
+                                <button id="pocket215" class="pocket">Sneasel<br>#215</button>
+                                <button id="pocket216" class="pocket">Teddiursa<br>#216</button>
+                                <button id="pocket217" class="pocket">Ursaring<br>#217</button>
+                                <button id="pocket218" class="pocket">Slugma<br>#218</button>
+                                <button id="pocket219" class="pocket">Magcargo<br>#219</button>
+                                <button id="pocket220" class="pocket">Swinub<br>#220</button>
+                                <button id="pocket221" class="pocket">Piloswine<br>#221</button>
+                                <button id="pocket222" class="pocket">Corsola<br>#222</button>
+                                <button id="pocket223" class="pocket">Remoraid<br>#223</button>
+                            </div>
+                        </div>
+                        <div class="back">
+                            <div id="back13" class="back-cards">
+                                <button id="pocket224" class="pocket">Octillery<br>#224</button>
+                                <button id="pocket225" class="pocket">Delibird<br>#225</button>
+                                <button id="pocket226" class="pocket">Mantine<br>#226</button>
+                                <button id="pocket227" class="pocket">Skarmory<br>#227</button>
+                                <button id="pocket228" class="pocket">Houndour<br>#228</button>
+                                <button id="pocket229" class="pocket">Houndoom<br>#229</button>
+                                <button id="pocket230" class="pocket">Kingdra<br>#230</button>
+                                <button id="pocket231" class="pocket">Phanpy<br>#231</button>
+                                <button id="pocket232" class="pocket">Donphan<br>#232</button>
+                            </div>
+                        </div>
+                    </div>
+                    <!--Page 14-->
+                    <div id="page14" class="pages">
+                        <div class="front">
+                            <div id="front14" class="front-cards">
+                                <button id="pocket233" class="pocket">Porygon2<br>#233</button>
+                                <button id="pocket234" class="pocket">Stantler<br>#234</button>
+                                <button id="pocket235" class="pocket">Smeargle<br>#235</button>
+                                <button id="pocket236" class="pocket">Tyrogue<br>#236</button>
+                                <button id="pocket237" class="pocket">Hitmontop<br>#237</button>
+                                <button id="pocket238" class="pocket">Smoochum<br>#238</button>
+                                <button id="pocket239" class="pocket">Elekid<br>#239</button>
+                                <button id="pocket240" class="pocket">Magby<br>#240</button>
+                                <button id="pocket241" class="pocket">Miltank<br>#241</button>
+                            </div>
+                        </div>
+                        <div class="back">
+                            <div id="back14" class="back-cards">
+                                <button id="pocket242" class="pocket">Blissey<br>#242</button>
+                                <button id="pocket243" class="pocket">Raikou<br>#243</button>
+                                <button id="pocket244" class="pocket">Entei<br>#244</button>
+                                <button id="pocket245" class="pocket">Suicune<br>#245</button>
+                                <button id="pocket246" class="pocket">Larvitar<br>#246</button>
+                                <button id="pocket247" class="pocket">Pupitar<br>#247</button>
+                                <button id="pocket248" class="pocket">Tyranitar<br>#248</button>
+                                <button id="pocket249" class="pocket"> Lugia<br>#249</button>
+                                <button id="pocket250" class="pocket">Ho-Oh<br>#250</button>
+                            </div>
+                        </div>
+                    </div>
+                    <!--Page 15-->
+                    <div id="page15" class="pages">
+                        <div class="front">
+                            <div id="front15" class="front-cards">
+                                <button id="pocket251" class="pocket">Celebi<br>#251</button>
+                            </div>
+                        </div>
+                        <div class="back">
+                            <div id="back15" class="back-cards">
+                                <button id="pocket252" class="pocket">Treeko<br>#252</button>
+                                <button id="pocket253" class="pocket">Grovyle<br>#253</button>
+                                <button id="pocket254" class="pocket">Sceptile<br>#254</button>
+                                <button id="pocket255" class="pocket">Torchic<br>#255</button>
+                                <button id="pocket256" class="pocket">Combusken<br>#256</button>
+                                <button id="pocket257" class="pocket">Blaziken<br>#257</button>
+                                <button id="pocket258" class="pocket">Mudkip<br>#258</button>
+                                <button id="pocket259" class="pocket">Marshtomp<br>#259</button>
+                                <button id="pocket260" class="pocket">Swampert<br>#260</button>
+                            </div>
+                        </div>
+                    </div>
+                    <!--Page 16-->
+                    <div id="page16" class="pages">
+                        <div class="front">
+                            <div id="front16" class="front-cards">
+                                <button id="pocket261" class="pocket">Poochyena<br>#261</button>
+                                <button id="pocket262" class="pocket">Mightyena<br>#262</button>
+                                <button id="pocket263" class="pocket">Zigzagoon<br>#263</button>
+                                <button id="pocket264" class="pocket">Linoone<br>#264</button>
+                                <button id="pocket265" class="pocket">Wurmple<br>#265</button>
+                                <button id="pocket266" class="pocket">Silcoon<br>#266</button>
+                                <button id="pocket267" class="pocket">Beautifly<br>#267</button>
+                                <button id="pocket268" class="pocket">Cascoon<br>#268</button>
+                                <button id="pocket269" class="pocket">Dustox<br>#269</button>
+                            </div>
+                        </div>
+                        <div class="back">
+                            <div id="back16" class="back-cards">
+                                <button id="pocket270" class="pocket">Lotad<br>#270</button>
+                                <button id="pocket271" class="pocket">Lombre<br>#271</button>
+                                <button id="pocket272" class="pocket">Ludicolo<br>#272</button>
+                                <button id="pocket273" class="pocket">Seedot<br>#273</button>
+                                <button id="pocket274" class="pocket">Nuzleaf<br>#274</button>
+                                <button id="pocket275" class="pocket">Shiftry<br>#275</button>
+                                <button id="pocket276" class="pocket">Taillow<br>#276</button>
+                                <button id="pocket277" class="pocket">Swellow<br>#277</button>
+                                <button id="pocket278" class="pocket">Wingull<br>#278</button>
+                            </div>
+                        </div>
+                    </div>
+                    <!--Page 17-->
+                    <div id="page17" class="pages">
+                        <div class="front">
+                            <div id="front17" class="front-cards">
+                                <button id="pocket279" class="pocket">Pelipper<br>#279</button>
+                                <button id="pocket280" class="pocket">Ralts<br>#280</button>
+                                <button id="pocket281" class="pocket">Kirlia<br>#281</button>
+                                <button id="pocket282" class="pocket">Gardevoir<br>#282</button>
+                                <button id="pocket283" class="pocket">Surskit<br>#283</button>
+                                <button id="pocket284" class="pocket">Masquerain<br>#284</button>
+                                <button id="pocket285" class="pocket">Shroomish<br>#285</button>
+                                <button id="pocket286" class="pocket">Breloom<br>#286</button>
+                                <button id="pocket287" class="pocket">Slakoth<br>#287</button>
+                            </div>
+                        </div>
+                        <div class="back">
+                            <div id="back17" class="back-cards">
+                                <button id="pocket288" class="pocket">Vigoroth<br>#288</button>
+                                <button id="pocket289" class="pocket">Slaking<br>#289</button>
+                                <button id="pocket290" class="pocket">Nincada<br>#290</button>
+                                <button id="pocket291" class="pocket">Ninjask<br>#291</button>
+                                <button id="pocket292" class="pocket">Shedinja<br>#292</button>
+                                <button id="pocket293" class="pocket">Whismur<br>#293</button>
+                                <button id="pocket294" class="pocket">Loudred<br>#294</button>
+                                <button id="pocket295" class="pocket">Exploud<br>#295</button>
+                                <button id="pocket296" class="pocket"> Makuhita<br>#296</button>
+                            </div>
+                        </div>
+                    </div>
+                    <!--Page 18-->
+                    <div id="page18" class="pages">
+                        <div class="front">
+                            <div id="front18" class="front-cards">
+                                <button id="pocket297" class="pocket">Hariyama<br>#297</button>
+                                <button id="pocket298" class="pocket">Azurill<br>#298</button>
+                                <button id="pocket299" class="pocket">Nosepass<br>#299</button>
+                                <button id="pocket300" class="pocket">Skitty<br>#300</button>
+                                <button id="pocket301" class="pocket">Delcatty<br>#301</button>
+                                <button id="pocket302" class="pocket">Sableye<br>#302</button>
+                                <button id="pocket303" class="pocket">Mawile<br>#303</button>
+                                <button id="pocket304" class="pocket">Aron<br>#304</button>
+                                <button id="pocket305" class="pocket">Lairon<br>#305</button>
+                            </div>
+                        </div>
+                        <div class="back">
+                            <div id="back18" class="back-cards">
+                                <button id="pocket306" class="pocket">Aggron<br>#306</button>
+                                <button id="pocket307" class="pocket">Meditite<br>#307</button>
+                                <button id="pocket308" class="pocket">Medicham<br>#308</button>
+                                <button id="pocket309" class="pocket">Electrike<br>#309</button>
+                                <button id="pocket310" class="pocket">Manectric<br>#310</button>
+                                <button id="pocket311" class="pocket">Plusle<br>#311</button>
+                                <button id="pocket312" class="pocket">Minun<br>#312</button>
+                                <button id="pocket313" class="pocket">Volbeat<br>#313</button>
+                                <button id="pocket314" class="pocket">Illumise<br>#314</button>
+                            </div>
+                        </div>
+                    </div>
+                    <!--Page 19-->
+                    <div id="page19" class="pages">
+                        <div class="front">
+                            <div id="front19" class="front-cards">
+                                <button id="pocket315" class="pocket">Roselia<br>#315</button>
+                                <button id="pocket316" class="pocket">Roserade<br>#316</button>
+                                <button id="pocket317" class="pocket">Gulpin<br>#317</button>
+                                <button id="pocket318" class="pocket">Caranha<br>#318</button>
+                                <button id="pocket319" class="pocket">Sharpedo<br>#319</button>
+                                <button id="pocket320" class="pocket">Wailmer<br>#320</button>
+                                <button id="pocket321" class="pocket">Wailord<br>#321</button>
+                                <button id="pocket322" class="pocket">Numel<br>#322</button>
+                                <button id="pocket323" class="pocket">Camerupt<br>#323</button>
+                            </div>
+                        </div>
+                        <div class="back">
+                            <div id="back19" class="back-cards">
+                                <button id="pocket324" class="pocket">Torkoal<br>#324</button>
+                                <button id="pocket325" class="pocket">Spoink<br>#325</button>
+                                <button id="pocket326" class="pocket">Grumpig<br>#326</button>
+                                <button id="pocket327" class="pocket">Spinda<br>#327</button>
+                                <button id="pocket328" class="pocket">Trapinch<br>#328</button>
+                                <button id="pocket329" class="pocket">Vibrava<br>#329</button>
+                                <button id="pocket330" class="pocket">Flygon<br>#330</button>
+                                <button id="pocket331" class="pocket">Cacnea<br>#331</button>
+                                <button id="pocket332" class="pocket">Cacturne<br>#332</button>
+                            </div>
+                        </div>
+                    </div>
+                    <!--Page 20-->
+                    <div id="page20" class="pages">
+                        <div class="front">
+                            <div id="front20" class="front-cards">
+                                <button id="pocket333" class="pocket">Swablu<br>#333</button>
+                                <button id="pocket334" class="pocket">Altaria<br>#334</button>
+                                <button id="pocket335" class="pocket">Zangoose<br>#335</button>
+                                <button id="pocket336" class="pocket">Seviper<br>#336</button>
+                                <button id="pocket337" class="pocket">Lunatone<br>#337</button>
+                                <button id="pocket338" class="pocket">Solrock<br>#338</button>
+                                <button id="pocket339" class="pocket">Barboach<br>#339</button>
+                                <button id="pocket340" class="pocket">Whiscash<br>#340</button>
+                                <button id="pocket341" class="pocket">Corphish<br>#341</button>
+                            </div>
+                        </div>
+                        <div class="back">
+                            <div id="back20" class="back-cards">
+                                <button id="pocket342" class="pocket">Crawdaunt<br>#342</button>
+                                <button id="pocket343" class="pocket">Baltoy<br>#343</button>
+                                <button id="pocket344" class="pocket">Claydol<br>#344</button>
+                                <button id="pocket345" class="pocket">Lileep<br>#345</button>
+                                <button id="pocket346" class="pocket">Cradily<br>#346</button>
+                                <button id="pocket347" class="pocket">Anorith<br>#347</button>
+                                <button id="pocket348" class="pocket">Armaldo<br>#348</button>
+                                <button id="pocket349" class="pocket">Feebas<br>#349</button>
+                                <button id="pocket350" class="pocket">Milotic<br>#350</button>
+                            </div>
+                        </div>
+                    </div>
+                    <!--Page 21-->
+                    <div id="page21" class="pages">
+                        <div class="front">
+                            <div id="front21" class="front-cards">
+                                <button id="pocket351" class="pocket">Castform<br>#351</button>
+                                <button id="pocket352" class="pocket">Kecleon<br>#352</button>
+                                <button id="pocket353" class="pocket">Shuppet<br>#353</button>
+                                <button id="pocket354" class="pocket">Banette<br>#354</button>
+                                <button id="pocket355" class="pocket">Duskull<br>#355</button>
+                                <button id="pocket356" class="pocket">Dusclops<br>#356</button>
+                                <button id="pocket357" class="pocket">Tropius<br>#357</button>
+                                <button id="pocket358" class="pocket">Chimecho<br>#358</button>
+                                <button id="pocket359" class="pocket">Absol<br>#359</button>
+                            </div>
+                        </div>
+                        <div class="back">
+                            <div id="back21" class="back-cards">
+                                <button id="pocket360" class="pocket">Wynaut<br>#360</button>
+                                <button id="pocket361" class="pocket">Snorunt<br>#361</button>
+                                <button id="pocket362" class="pocket">Glalie<br>#362</button>
+                                <button id="pocket363" class="pocket">Spheal<br>#363</button>
+                                <button id="pocket364" class="pocket">Sealeo<br>#364</button>
+                                <button id="pocket365" class="pocket">Walrein<br>#365</button>
+                                <button id="pocket366" class="pocket">Clamperl<br>#366</button>
+                                <button id="pocket367" class="pocket">Huntail<br>#367</button>
+                                <button id="pocket368" class="pocket">Gorebyss<br>#368</button>
+                            </div>
+                        </div>
+                    </div>
+                    <!--Page 22-->
+                    <div id="page22" class="pages">
+                        <div class="front">
+                            <div id="front22" class="front-cards">
+                                <button id="pocket369" class="pocket">Relicanth<br>#369</button>
+                                <button id="pocket370" class="pocket">Luvdisc<br>#370</button>
+                                <button id="pocket371" class="pocket">Bagon<br>#371</button>
+                                <button id="pocket372" class="pocket">Shelgon<br>#372</button>
+                                <button id="pocket373" class="pocket">Salamence<br>#373</button>
+                                <button id="pocket374" class="pocket">Beldum<br>#374</button>
+                                <button id="pocket375" class="pocket">Metang<br>#375</button>
+                                <button id="pocket376" class="pocket">Metagross<br>#376</button>
+                                <button id="pocket377" class="pocket">Regirock<br>#377</button>
+                            </div>
+                        </div>
+                        <div class="back">
+                            <div id="back22" class="back-cards">
+                                <button id="pocket378" class="pocket">Regice<br>#378</button>
+                                <button id="pocket379" class="pocket">Registeel<br>#379</button>
+                                <button id="pocket380" class="pocket">Latias<br>#380</button>
+                                <button id="pocket381" class="pocket">Latios<br>#381</button>
+                                <button id="pocket382" class="pocket">Kyogre<br>#382</button>
+                                <button id="pocket383" class="pocket">Groudon<br>#383</button>
+                                <button id="pocket384" class="pocket">Rayquaza<br>#384</button>
+                                <button id="pocket385" class="pocket">Jirachi<br>#385</button>
+                                <button id="pocket386" class="pocket">Deoxys<br>#386</button>
+                            </div>
+                        </div>
+                    </div>
+                    <!--Page 23-->
+                    <div id="page23" class="pages">
+                        <div class="front">
+                            <div id="front23" class="front-cards">
+                                <button id="pocket387" class="pocket">Turtwig<br>#387</button>
+                                <button id="pocket388" class="pocket">Grotle<br>#388</button>
+                                <button id="pocket389" class="pocket">Torterra<br>#389</button>
+                                <button id="pocket390" class="pocket">Chimchar<br>#390</button>
+                                <button id="pocket391" class="pocket">Monferno<br>#391</button>
+                                <button id="pocket392" class="pocket">Infernape<br>#392</button>
+                                <button id="pocket393" class="pocket">Piplup<br>#393</button>
+                                <button id="pocket394" class="pocket">Prinplup<br>#394</button>
+                                <button id="pocket395" class="pocket">Empoleon<br>#395</button>
+                            </div>
+                        </div>
+                        <div class="back">
+                            <div id="back23" class="back-cards">
+                                <button id="pocket396" class="pocket">Starly<br>#396</button>
+                                <button id="pocket397" class="pocket">Staravia<br>#397</button>
+                                <button id="pocket398" class="pocket">Staraptor<br>#398</button>
+                                <button id="pocket399" class="pocket">Bidoof<br>#399</button>
+                                <button id="pocket400" class="pocket">Bibarel<br>#400</button>
+                                <button id="pocket401" class="pocket">Kricketot<br>#401</button>
+                                <button id="pocket402" class="pocket">Kricketune<br>#402</button>
+                                <button id="pocket403" class="pocket">Shinx<br>#403</button>
+                                <button id="pocket404" class="pocket">Luxio<br>#404</button>
+                            </div>
+                        </div>
+                    </div>
+                    <!--Page 24-->
+                    <div id="page24" class="pages">
+                        <div class="front">
+                            <div id="front24" class="front-cards">
+                                <button id="pocket405" class="pocket">Luxray<br>#405</button>
+                                <button id="pocket406" class="pocket">Budew<br>#406</button>
+                                <button id="pocket407" class="pocket">Roserade<br>#407</button>
+                                <button id="pocket408" class="pocket">Cranidos<br>#408</button>
+                                <button id="pocket409" class="pocket">Rampardos<br>#409</button>
+                                <button id="pocket410" class="pocket">Shieldon<br>#410</button>
+                                <button id="pocket411" class="pocket">Bastiodon<br>#411</button>
+                                <button id="pocket412" class="pocket">Burmy<br>#412</button>
+                                <button id="pocket413" class="pocket">Wormadam<br>#413</button>
+                            </div>
+                        </div>
+                        <div class="back">
+                            <div id="back24" class="back-cards">
+                                <button id="pocket414" class="pocket">Mothim<br>#414</button>
+                                <button id="pocket415" class="pocket">Combee<br>#415</button>
+                                <button id="pocket416" class="pocket">Vespiquen<br>#416</button>
+                                <button id="pocket417" class="pocket">Pachirisu<br>#417</button>
+                                <button id="pocket418" class="pocket">Buizel<br>#418</button>
+                                <button id="pocket419" class="pocket">Floatzel<br>#419</button>
+                                <button id="pocket420" class="pocket">Cherubi<br>#420</button>
+                                <button id="pocket421" class="pocket">Cherrim<br>#421</button>
+                                <button id="pocket422" class="pocket">Shellos<br>#422</button>
+                            </div>
+                        </div>
+                    </div>
+                    <!--Page 25-->
+                    <div id="page25" class="pages">
+                        <div class="front">
+                            <div id="front25" class="front-cards">
+                                <button id="pocket423" class="pocket">Gastrodon<br>#423</button>
+                                <button id="pocket424" class="pocket">Ambipom<br>#424</button>
+                                <button id="pocket425" class="pocket">Drifloon<br>#425</button>
+                                <button id="pocket426" class="pocket">Drifblim<br>#426</button>
+                                <button id="pocket427" class="pocket">Buneary<br>#427</button>
+                                <button id="pocket428" class="pocket">Lopunny<br>#428</button>
+                                <button id="pocket429" class="pocket">Mismagius<br>#429</button>
+                                <button id="pocket430" class="pocket">Honchkrow<br>#430</button>
+                                <button id="pocket431" class="pocket">Glameow<br>#431</button>
+                            </div>
+                        </div>
+                        <div class="back">
+                            <div id="back25" class="back-cards">
+                                <button id="pocket432" class="pocket">Purugly<br>#432</button>
+                                <button id="pocket433" class="pocket">Chingling<br>#433</button>
+                                <button id="pocket434" class="pocket">Stunky<br>#434</button>
+                                <button id="pocket435" class="pocket">Skuntank<br>#435</button>
+                                <button id="pocket436" class="pocket">Bronzor<br>#436</button>
+                                <button id="pocket437" class="pocket">Bronzong<br>#437</button>
+                                <button id="pocket438" class="pocket">Bonsly<br>#438</button>
+                                <button id="pocket439" class="pocket">Mime Jr.<br>#439</button>
+                                <button id="pocket440" class="pocket">Happiny<br>#440</button>
+                            </div>
+                        </div>
+                    </div>
+                    <!--Page 26-->
+                    <div id="page26" class="pages">
+                        <div class="front">
+                            <div id="front26" class="front-cards">
+                                <button id="pocket441" class="pocket">Chatot<br>#441</button>
+                                <button id="pocket442" class="pocket">Spiritomb<br>#442</button>
+                                <button id="pocket443" class="pocket">Gible<br>#443</button>
+                                <button id="pocket444" class="pocket">Gabite<br>#444</button>
+                                <button id="pocket445" class="pocket">Garchomp<br>#445</button>
+                                <button id="pocket446" class="pocket">Munchlax<br>#446</button>
+                                <button id="pocket447" class="pocket">Riolu<br>#447</button>
+                                <button id="pocket448" class="pocket">Lucario<br>#448</button>
+                                <button id="pocket449" class="pocket">Hippopotas<br>#449</button>
+                            </div>
+                        </div>
+                        <div class="back">
+                            <div id="back26" class="back-cards">
+                                <button id="pocket450" class="pocket">Hippowdon<br>#450</button>
+                                <button id="pocket451" class="pocket">Skorupi<br>#451</button>
+                                <button id="pocket452" class="pocket">Drapion<br>#452</button>
+                                <button id="pocket453" class="pocket">Croagunk<br>#453</button>
+                                <button id="pocket454" class="pocket">Toxicroak<br>#454</button>
+                                <button id="pocket455" class="pocket">Carnivine<br>#455</button>
+                                <button id="pocket456" class="pocket">Finneon<br>#456</button>
+                                <button id="pocket457" class="pocket">Lumineon<br>#457</button>
+                                <button id="pocket458" class="pocket">Mantyke<br>#458</button>
+                            </div>
+                        </div>
+                    </div>
+                    <!--Page 27-->
+                    <div id="page27" class="pages">
+                        <div class="front">
+                            <div id="front27" class="front-cards">
+                                <button id="pocket459" class="pocket">Snover<br>#459</button>
+                                <button id="pocket460" class="pocket">Abomasnow<br>#460</button>
+                                <button id="pocket461" class="pocket">Weavile<br>#461</button>
+                                <button id="pocket462" class="pocket">Magnezone<br>#462</button>
+                                <button id="pocket463" class="pocket">Lickilicky<br>#463</button>
+                                <button id="pocket464" class="pocket">Rhyperior<br>#464</button>
+                                <button id="pocket465" class="pocket">Tangrowth<br>#465</button>
+                                <button id="pocket466" class="pocket">Electivire<br>#466</button>
+                                <button id="pocket467" class="pocket">Magmortar<br>#467</button>
+                            </div>
+                        </div>
+                        <div class="back">
+                            <div id="back27" class="back-cards">
+                                <button id="pocket468" class="pocket">Togekiss<br>#468</button>
+                                <button id="pocket469" class="pocket">Yanmega<br>#469</button>
+                                <button id="pocket470" class="pocket">Leafeon<br>#470</button>
+                                <button id="pocket471" class="pocket">Glaceon<br>#471</button>
+                                <button id="pocket472" class="pocket">Gliscor<br>#472</button>
+                                <button id="pocket473" class="pocket">Mamoswine<br>#473</button>
+                                <button id="pocket474" class="pocket">Porygon-Z<br>#474</button>
+                                <button id="pocket475" class="pocket">Gallade<br>#475</button>
+                                <button id="pocket476" class="pocket">Probopass<br>#476</button>
+                            </div>
+                        </div>
+                    </div>
+                    <!--Page 28-->
+                    <div id="page28" class="pages">
+                        <div class="front">
+                            <div id="front28" class="front-cards">
+                                <button id="pocket477" class="pocket">Dusknoir<br>#477</button>
+                                <button id="pocket478" class="pocket">Froslass<br>#478</button>
+                                <button id="pocket479" class="pocket">Rotom<br>#479</button>
+                                <button id="pocket480" class="pocket">Uxie<br>#480</button>
+                                <button id="pocket481" class="pocket">Mesprit<br>#481</button>
+                                <button id="pocket482" class="pocket">Azelf<br>#482</button>
+                                <button id="pocket483" class="pocket">Dialga<br>#483</button>
+                                <button id="pocket484" class="pocket">Palkia<br>#484</button>
+                                <button id="pocket485" class="pocket">Heatran<br>#485</button>
+                            </div>
+                        </div>
+                        <div class="back">
+                            <div id="back28" class="back-cards">
+                                <button id="pocket486" class="pocket">Regigigas<br>#486</button>
+                                <button id="pocket487" class="pocket">Giratina<br>#487</button>
+                                <button id="pocket488" class="pocket">Cresselia<br>#488</button>
+                                <button id="pocket489" class="pocket">Phione<br>#489</button>
+                                <button id="pocket490" class="pocket">Manaphy<br>#490</button>
+                                <button id="pocket491" class="pocket">Darkrai<br>#491</button>
+                                <button id="pocket492" class="pocket">Shaymin<br>#492</button>
+                                <button id="pocket493" class="pocket">Arceus<br>#493</button>
+                            </div>
+                        </div>
+                    </div>
+                    <!--Page 29-->
+                    <div id="page29" class="pages">
+                        <div class="front">
+                            <div id="front29" class="front-cards">
+                                <button id="pocket494" class="pocket">Victini<br>#494</button>
+                                <button id="pocket495" class="pocket">Snivy<br>#495</button>
+                                <button id="pocket496" class="pocket">Servine<br>#496</button>
+                                <button id="pocket497" class="pocket">Serperior<br>#497</button>
+                                <button id="pocket498" class="pocket">Tepig<br>#498</button>
+                                <button id="pocket499" class="pocket">Pignite<br>#499</button>
+                                <button id="pocket500" class="pocket">Emboar<br>#500</button>
+                                <button id="pocket501" class="pocket">Oshawott<br>#501</button>
+                                <button id="pocket502" class="pocket">Dewott<br>#502</button>
+                            </div>
+                        </div>
+                        <div class="back">
+                            <div id="back29" class="back-cards">
+                                <button id="pocket503" class="pocket">Samurott<br>#503</button>
+                                <button id="pocket504" class="pocket">Patrat<br>#504</button>
+                                <button id="pocket505" class="pocket">Watchog<br>#505</button>
+                                <button id="pocket506" class="pocket">Lillipup<br>#506</button>
+                                <button id="pocket507" class="pocket">Herdier<br>#507</button>
+                                <button id="pocket508" class="pocket">Stoutland<br>#508</button>
+                                <button id="pocket509" class="pocket">Purrloin<br>#509</button>
+                                <button id="pocket510" class="pocket">Liepard<br>#510</button>
+                                <button id="pocket511" class="pocket">Pansage<br>#511</button>
+                            </div>
+                        </div>
+                    </div>
+                    <!--Page 30-->
+                    <div id="page30" class="pages">
+                        <div class="front">
+                            <div id="front30" class="front-cards">
+                                <button id="pocket512" class="pocket">Simisage<br>#512</button>
+                                <button id="pocket513" class="pocket">Pansear<br>#513</button>
+                                <button id="pocket514" class="pocket">Simisear<br>#514</button>
+                                <button id="pocket515" class="pocket">Panpour<br>#515</button>
+                                <button id="pocket516" class="pocket">Simipour<br>#516</button>
+                                <button id="pocket517" class="pocket">Munna<br>#517</button>
+                                <button id="pocket518" class="pocket">Musharna<br>#518</button>
+                                <button id="pocket519" class="pocket">Pidove<br>#519</button>
+                                <button id="pocket520" class="pocket">Tranquill<br>#520</button>
+                            </div>
+                        </div>
+                        <div class="back">
+                            <div id="back30" class="back-cards">
+                                <button id="pocket521" class="pocket">Unfezant<br>#521</button>
+                                <button id="pocket522" class="pocket">Blitzle<br>#522</button>
+                                <button id="pocket523" class="pocket">Zebstrika<br>#523</button>
+                                <button id="pocket524" class="pocket">Roggenrola<br>#524</button>
+                                <button id="pocket525" class="pocket">Boldore<br>#525</button>
+                                <button id="pocket526" class="pocket">Gigalith<br>#526</button>
+                                <button id="pocket527" class="pocket">Woobat<br>#527</button>
+                                <button id="pocket528" class="pocket">Swoobat<br>#528</button>
+                                <button id="pocket529" class="pocket">Drilbur<br>#529</button>
+                            </div>
+                        </div>
+                    </div>
+                    <!--Page 31-->
+                    <div id="page31" class="pages">
+                        <div class="front">
+                            <div id="front31" class="front-cards">
+                                <button id="pocket530" class="pocket">Excadrill<br>#530</button>
+                                <button id="pocket531" class="pocket">Audino<br>#531</button>
+                                <button id="pocket532" class="pocket">Timburr<br>#532</button>
+                                <button id="pocket533" class="pocket">Gurdurr<br>#533</button>
+                                <button id="pocket534" class="pocket">Conkeldurr<br>#534</button>
+                                <button id="pocket535" class="pocket">Tympole<br>#535</button>
+                                <button id="pocket536" class="pocket">Palpitoad<br>#536</button>
+                                <button id="pocket537" class="pocket">Seismitoad<br>#537</button>
+                                <button id="pocket538" class="pocket">Throh<br>#538</button>
+                            </div>
+                        </div>
+                        <div class="back">
+                            <div id="back31" class="back-cards">
+                                <button id="pocket539" class="pocket">Sawk<br>#539</button>
+                                <button id="pocket540" class="pocket">Sewaddle<br>#540</button>
+                                <button id="pocket541" class="pocket">Swadloon<br>#541</button>
+                                <button id="pocket542" class="pocket">Leavanny<br>#542</button>
+                                <button id="pocket543" class="pocket">Venipede<br>#543</button>
+                                <button id="pocket544" class="pocket">Whirlipede<br>#544</button>
+                                <button id="pocket545" class="pocket">Scolipede<br>#545</button>
+                                <button id="pocket546" class="pocket">Cottonee<br>#546</button>
+                                <button id="pocket547" class="pocket">Whimsicott<br>#547</button>
+                            </div>
+                        </div>
+                    </div>
+                    <!--Page 32-->
+                    <div id="page32" class="pages">
+                        <div class="front">
+                            <div id="front32" class="front-cards">
+                                <button id="pocket548" class="pocket">Petilil<br>#548</button>
+                                <button id="pocket549" class="pocket">Lilligant<br>#549</button>
+                                <button id="pocket550" class="pocket">Basculin<br>#550</button>
+                                <button id="pocket551" class="pocket">Sandile<br>#551</button>
+                                <button id="pocket552" class="pocket">Krokorok<br>#552</button>
+                                <button id="pocket553" class="pocket">Krookodile<br>#553</button>
+                                <button id="pocket554" class="pocket">Darumaka<br>#554</button>
+                                <button id="pocket555" class="pocket">Darmanitan<br>#555</button>
+                                <button id="pocket556" class="pocket">Maractus<br>#556</button>
+                            </div>
+                        </div>
+                        <div class="back">
+                            <div id="back32" class="back-cards">
+                                <button id="pocket557" class="pocket">Dwebble<br>#557</button>
+                                <button id="pocket558" class="pocket">Crustle<br>#558</button>
+                                <button id="pocket559" class="pocket">Scraggy<br>#559</button>
+                                <button id="pocket560" class="pocket">Scrafty<br>#560</button>
+                                <button id="pocket561" class="pocket">Sigilyph<br>#561</button>
+                                <button id="pocket562" class="pocket">Yamask<br>#562</button>
+                                <button id="pocket563" class="pocket">Cofagrigus<br>#563</button>
+                                <button id="pocket564" class="pocket">Tirtouga<br>#564</button>
+                                <button id="pocket565" class="pocket">Carracosta<br>#565</button>
+                            </div>
+                        </div>
+                    </div>
+                    <!--Page 33-->
+                    <div id="page33" class="pages">
+                        <div class="front">
+                            <div id="front33" class="front-cards">
+                                <button id="pocket566" class="pocket">Archen<br>#566</button>
+                                <button id="pocket567" class="pocket">Archeops<br>#567</button>
+                                <button id="pocket568" class="pocket">Trubbish<br>#568</button>
+                                <button id="pocket569" class="pocket">Garbodor<br>#569</button>
+                                <button id="pocket570" class="pocket">Zorua<br>#570</button>
+                                <button id="pocket571" class="pocket">Zoroark<br>#571</button>
+                                <button id="pocket572" class="pocket">Minccino<br>#572</button>
+                                <button id="pocket573" class="pocket">Cinccino<br>#573</button>
+                                <button id="pocket574" class="pocket">Gothita<br>#574</button>
+                            </div>
+                        </div>
+                        <div class="back">
+                            <div id="back33" class="back-cards">
+                                <button id="pocket575" class="pocket">Gothorita<br>#575</button>
+                                <button id="pocket576" class="pocket">Gothitelle<br>#576</button>
+                                <button id="pocket577" class="pocket">Solosis<br>#577</button>
+                                <button id="pocket578" class="pocket">Duosion<br>#578</button>
+                                <button id="pocket579" class="pocket">Reuniclus<br>#579</button>
+                                <button id="pocket580" class="pocket">Ducklett<br>#580</button>
+                                <button id="pocket581" class="pocket">Swanna<br>#581</button>
+                                <button id="pocket582" class="pocket">Vanillite<br>#582</button>
+                                <button id="pocket583" class="pocket">Vanillish<br>#583</button>
+                            </div>
+                        </div>
+                    </div>
+                    <!--Page 34-->
+                    <div id="page34" class="pages">
+                        <div class="front">
+                            <div id="front34" class="front-cards">
+                                <button id="pocket584" class="pocket">Vanilluxe<br>#584</button>
+                                <button id="pocket585" class="pocket">Deerling<br>#585</button>
+                                <button id="pocket586" class="pocket">Sawsbuck<br>#586</button>
+                                <button id="pocket587" class="pocket">Emolga<br>#587</button>
+                                <button id="pocket588" class="pocket">Karrablast<br>#588</button>
+                                <button id="pocket589" class="pocket">Escavalier<br>#589</button>
+                                <button id="pocket590" class="pocket">Foongus<br>#590</button>
+                                <button id="pocket591" class="pocket">Amoonguss<br>#591</button>
+                                <button id="pocket592" class="pocket">Frillish<br>#592</button>
+                            </div>
+                        </div>
+                        <div class="back">
+                            <div id="back34" class="back-cards">
+                                <button id="pocket593" class="pocket">Jellicent<br>#593</button>
+                                <button id="pocket594" class="pocket">Alomomola<br>#594</button>
+                                <button id="pocket595" class="pocket">Joltik<br>#595</button>
+                                <button id="pocket596" class="pocket">Galvantula<br>#596</button>
+                                <button id="pocket597" class="pocket">Ferroseed<br>#597</button>
+                                <button id="pocket598" class="pocket">Ferrothorn<br>#598</button>
+                                <button id="pocket599" class="pocket">Klink<br>#599</button>
+                                <button id="pocket600" class="pocket">Klang<br>#600</button>
+                                <button id="pocket601" class="pocket">Klinklang<br>#601</button>
+                            </div>
+                        </div>
+                    </div>
+                    <!--Page 35-->
+                    <div id="page35" class="pages">
+                        <div class="front">
+                            <div id="front35" class="front-cards">
+                                <button id="pocket602" class="pocket">Tynamo<br>#602</button>
+                                <button id="pocket603" class="pocket">Eelektrik<br>#603</button>
+                                <button id="pocket604" class="pocket">Eelektross<br>#604</button>
+                                <button id="pocket605" class="pocket">Elgyem<br>#605</button>
+                                <button id="pocket606" class="pocket">Beheeyem<br>#606</button>
+                                <button id="pocket607" class="pocket">Litwick<br>#607</button>
+                                <button id="pocket608" class="pocket">Lampent<br>#608</button>
+                                <button id="pocket609" class="pocket">Chandelure<br>#609</button>
+                                <button id="pocket610" class="pocket">Axew<br>#610</button>
+                            </div>
+                        </div>
+                        <div class="back">
+                            <div id="back35" class="back-cards">
+                                <button id="pocket611" class="pocket">Fraxure<br>#611</button>
+                                <button id="pocket612" class="pocket">Haxorus<br>#612</button>
+                                <button id="pocket613" class="pocket">Cubchoo<br>#613</button>
+                                <button id="pocket614" class="pocket">Beartic<br>#614</button>
+                                <button id="pocket615" class="pocket">Cryogonal<br>#615</button>
+                                <button id="pocket616" class="pocket">Shelmet<br>#616</button>
+                                <button id="pocket617" class="pocket">Accelgor<br>#617</button>
+                                <button id="pocket618" class="pocket">Stunfisk<br>#618</button>
+                                <button id="pocket619" class="pocket">Mienfoo<br>#619</button>
+                            </div>
+                        </div>
+                    </div>
+                <!--Page 36-->
+                <div id="page36" class="pages">
+                    <div class="front">
+                        <div id="front36" class="front-cards">
+                            <button id="pocket620" class="pocket"></button>
+                            <button id="pocket621" class="pocket"></button>
+                            <button id="pocket622" class="pocket"></button>
+                            <button id="pocket623" class="pocket"></button>
+                            <button id="pocket624" class="pocket"></button>
+                            <button id="pocket625" class="pocket"></button>
+                            <button id="pocket626" class="pocket"></button>
+                            <button id="pocket627" class="pocket"></button>
+                            <button id="pocket628" class="pocket"></button>
+                        </div>
+                    </div>
+                    <div class="back">
+                        <div id="back36" class="back-cards">
+                            <button id="pocket629" class="pocket"></button>
+                            <button id="pocket630" class="pocket"></button>
+                            <button id="pocket631" class="pocket"></button>
+                            <button id="pocket632" class="pocket"></button>
+                            <button id="pocket633" class="pocket"></button>
+                            <button id="pocket634" class="pocket"></button>
+                            <button id="pocket635" class="pocket"></button>
+                            <button id="pocket636" class="pocket"></button>
+                            <button id="pocket637" class="pocket"></button>
+                        </div>
+                    </div>
+                </div>
+                <!--Page 37-->
+                <div id="page37" class="pages">
+                    <div class="front">
+                        <div id="front37" class="front-cards">
+                            <button id="pocket638" class="pocket"></button>
+                            <button id="pocket639" class="pocket"></button>
+                            <button id="pocket640" class="pocket"></button>
+                            <button id="pocket641" class="pocket"></button>
+                            <button id="pocket642" class="pocket"></button>
+                            <button id="pocket643" class="pocket"></button>
+                            <button id="pocket644" class="pocket"></button>
+                            <button id="pocket645" class="pocket"></button>
+                            <button id="pocket646" class="pocket"></button>
+                        </div>
+                    </div>
+                    <div class="back">
+                        <div id="back37" class="back-cards">
+                            <button id="pocket647" class="pocket"></button>
+                            <button id="pocket648" class="pocket"></button>
+                            <button id="pocket649" class="pocket"></button>
+                            <button id="pocket650" class="pocket"></button>
+                            <button id="pocket651" class="pocket"></button>
+                            <button id="pocket652" class="pocket"></button>
+                            <button id="pocket653" class="pocket"></button>
+                            <button id="pocket654" class="pocket"></button>
+                            <button id="pocket655" class="pocket"></button>
+                        </div>
+                    </div>
+                </div>
+                <!--Page 38-->
+                <div id="page38" class="pages">
+                    <div class="front">
+                        <div id="front38" class="front-cards">
+                            <button id="pocket656" class="pocket"></button>
+                            <button id="pocket657" class="pocket"></button>
+                            <button id="pocket658" class="pocket"></button>
+                            <button id="pocket659" class="pocket"></button>
+                            <button id="pocket660" class="pocket"></button>
+                            <button id="pocket661" class="pocket"></button>
+                            <button id="pocket662" class="pocket"></button>
+                            <button id="pocket663" class="pocket"></button>
+                            <button id="pocket664" class="pocket"></button>
+                        </div>
+                    </div>
+                    <div class="back">
+                        <div id="back38" class="back-cards">
+                            <button id="pocket665" class="pocket"></button>
+                            <button id="pocket666" class="pocket"></button>
+                            <button id="pocket667" class="pocket"></button>
+                            <button id="pocket668" class="pocket"></button>
+                            <button id="pocket669" class="pocket"></button>
+                            <button id="pocket670" class="pocket"></button>
+                            <button id="pocket671" class="pocket"></button>
+                            <button id="pocket672" class="pocket"></button>
+                            <button id="pocket673" class="pocket"></button>
+                        </div>
+                    </div>
+                </div>
+                <!--Page 39-->
+                <div id="page39" class="pages">
+                    <div class="front">
+                        <div id="front39" class="front-cards">
+                            <button id="pocket673" class="pocket"></button>
+                            <button id="pocket674" class="pocket"></button>
+                            <button id="pocket675" class="pocket"></button>
+                            <button id="pocket676" class="pocket"></button>
+                            <button id="pocket677" class="pocket"></button>
+                            <button id="pocket678" class="pocket"></button>
+                            <button id="pocket679" class="pocket"></button>
+                            <button id="pocket680" class="pocket"></button>
+                            <button id="pocket681" class="pocket"></button>
+                        </div>
+                    </div>
+                    <div class="back">
+                        <div id="back39" class="back-cards">
+                            <button id="pocket682" class="pocket"></button>
+                            <button id="pocket683" class="pocket"></button>
+                            <button id="pocket684" class="pocket"></button>
+                            <button id="pocket685" class="pocket"></button>
+                            <button id="pocket686" class="pocket"></button>
+                            <button id="pocket687" class="pocket"></button>
+                            <button id="pocket688" class="pocket"></button>
+                            <button id="pocket689" class="pocket"></button>
+                            <button id="pocket690" class="pocket"></button>
+                        </div>
+                    </div>
+                </div>
+                <!--Page 40-->
+                <div id="page40" class="pages">
+                    <div class="front">
+                        <div id="front40" class="front-cards">
+                            <button id="pocket691" class="pocket"></button>
+                            <button id="pocket692" class="pocket"></button>
+                            <button id="pocket693" class="pocket"></button>
+                            <button id="pocket694" class="pocket"></button>
+                            <button id="pocket695" class="pocket"></button>
+                            <button id="pocket696" class="pocket"></button>
+                            <button id="pocket697" class="pocket"></button>
+                            <button id="pocket698" class="pocket"></button>
+                            <button id="pocket699" class="pocket"></button>
+                        </div>
+                    </div>
+                    <div class="back">
+                        <div id="back40" class="back-cards">
+                            <button id="pocket700" class="pocket"></button>
+                            <button id="pocket701" class="pocket"></button>
+                            <button id="pocket702" class="pocket"></button>
+                            <button id="pocket703" class="pocket"></button>
+                            <button id="pocket704" class="pocket"></button>
+                            <button id="pocket705" class="pocket"></button>
+                            <button id="pocket706" class="pocket"></button>
+                            <button id="pocket707" class="pocket"></button>
+                            <button id="pocket708" class="pocket"></button>
+                        </div>
+                    </div>
+                </div>
+                <!--Page 41-->
+                <div id="page41" class="pages">
+                    <div class="front">
+                        <div id="front41" class="front-cards">
+                            <button id="pocket709" class="pocket"></button>
+                            <button id="pocket710" class="pocket"></button>
+                            <button id="pocket711" class="pocket"></button>
+                            <button id="pocket712" class="pocket"></button>
+                            <button id="pocket713" class="pocket"></button>
+                            <button id="pocket714" class="pocket"></button>
+                            <button id="pocket715" class="pocket"></button>
+                            <button id="pocket716" class="pocket"></button>
+                            <button id="pocket717" class="pocket"></button>
+                        </div>
+                    </div>
+                    <div class="back">
+                        <div id="back41" class="back-cards">
+                            <button id="pocket718" class="pocket"></button>
+                            <button id="pocket719" class="pocket"></button>
+                            <button id="pocket720" class="pocket"></button>
+                            <button id="pocket721" class="pocket"></button>
+                            <button id="pocket722" class="pocket"></button>
+                            <button id="pocket723" class="pocket"></button>
+                            <button id="pocket724" class="pocket"></button>
+                            <button id="pocket725" class="pocket"></button>
+                            <button id="pocket726" class="pocket"></button>
+                        </div>
+                    </div>
+                </div>
+                <!--Page 42-->
+                <div id="page42" class="pages">
+                    <div class="front">
+                        <div id="front42" class="front-cards">
+                            <button id="pocket727" class="pocket"></button>
+                            <button id="pocket728" class="pocket"></button>
+                            <button id="pocket729" class="pocket"></button>
+                            <button id="pocket730" class="pocket"></button>
+                            <button id="pocket731" class="pocket"></button>
+                            <button id="pocket732" class="pocket"></button>
+                            <button id="pocket733" class="pocket"></button>
+                            <button id="pocket734" class="pocket"></button>
+                            <button id="pocket735" class="pocket"></button>
+                        </div>
+                    </div>
+                    <div class="back">
+                        <div id="back42" class="back-cards">
+                            <button id="pocket736" class="pocket"></button>
+                            <button id="pocket737" class="pocket"></button>
+                            <button id="pocket738" class="pocket"></button>
+                            <button id="pocket739" class="pocket"></button>
+                            <button id="pocket740" class="pocket"></button>
+                            <button id="pocket741" class="pocket"></button>
+                            <button id="pocket742" class="pocket"></button>
+                            <button id="pocket743" class="pocket"></button>
+                            <button id="pocket744" class="pocket"></button>
+                        </div>
+                    </div>
+                </div>
+                <!--Page 43-->
+                <div id="page43" class="pages">
+                    <div class="front">
+                        <div id="front43" class="front-cards">
+                            <button id="pocket745" class="pocket"></button>
+                            <button id="pocket746" class="pocket"></button>
+                            <button id="pocket747" class="pocket"></button>
+                            <button id="pocket748" class="pocket"></button>
+                            <button id="pocket749" class="pocket"></button>
+                            <button id="pocket750" class="pocket"></button>
+                            <button id="pocket751" class="pocket"></button>
+                            <button id="pocket752" class="pocket"></button>
+                            <button id="pocket753" class="pocket"></button>
+                        </div>
+                    </div>
+                    <div class="back">
+                        <div id="back43" class="back-cards">
+                            <button id="pocket754" class="pocket"></button>
+                            <button id="pocket755" class="pocket"></button>
+                            <button id="pocket756" class="pocket"></button>
+                            <button id="pocket757" class="pocket"></button>
+                            <button id="pocket758" class="pocket"></button>
+                            <button id="pocket759" class="pocket"></button>
+                            <button id="pocket760" class="pocket"></button>
+                            <button id="pocket761" class="pocket"></button>
+                            <button id="pocket762" class="pocket"></button>
+                        </div>
+                    </div>
+                </div>
+                <!--Page 44-->
+                <div id="page44" class="pages">
+                    <div class="front">
+                        <div id="front44" class="front-cards">
+                            <button id="pocket763" class="pocket"></button>
+                            <button id="pocket764" class="pocket"></button>
+                            <button id="pocket765" class="pocket"></button>
+                            <button id="pocket766" class="pocket"></button>
+                            <button id="pocket767" class="pocket"></button>
+                            <button id="pocket768" class="pocket"></button>
+                            <button id="pocket769" class="pocket"></button>
+                            <button id="pocket770" class="pocket"></button>
+                            <button id="pocket771" class="pocket"></button>
+                        </div>
+                    </div>
+                    <div class="back">
+                        <div id="back44" class="back-cards">
+                            <button id="pocket772" class="pocket"></button>
+                            <button id="pocket773" class="pocket"></button>
+                            <button id="pocket774" class="pocket"></button>
+                            <button id="pocket775" class="pocket"></button>
+                            <button id="pocket776" class="pocket"></button>
+                            <button id="pocket777" class="pocket"></button>
+                            <button id="pocket778" class="pocket"></button>
+                            <button id="pocket779" class="pocket"></button>
+                            <button id="pocket780" class="pocket"></button>
+                        </div>
+                    </div>
+                </div>
+                <!--Page 45-->
+                <div id="page45" class="pages">
+                    <div class="front">
+                        <div id="front45" class="front-cards">
+                            <button id="pocket781" class="pocket"></button>
+                            <button id="pocket782" class="pocket"></button>
+                            <button id="pocket783" class="pocket"></button>
+                            <button id="pocket784" class="pocket"></button>
+                            <button id="pocket785" class="pocket"></button>
+                            <button id="pocket786" class="pocket"></button>
+                            <button id="pocket787" class="pocket"></button>
+                            <button id="pocket788" class="pocket"></button>
+                            <button id="pocket789" class="pocket"></button>
+                        </div>
+                    </div>
+                    <div class="back">
+                        <div id="back45" class="back-cards">
+                            <button id="pocket790" class="pocket"></button>
+                            <button id="pocket791" class="pocket"></button>
+                            <button id="pocket792" class="pocket"></button>
+                            <button id="pocket793" class="pocket"></button>
+                            <button id="pocket794" class="pocket"></button>
+                            <button id="pocket795" class="pocket"></button>
+                            <button id="pocket796" class="pocket"></button>
+                            <button id="pocket797" class="pocket"></button>
+                            <button id="pocket798" class="pocket"></button>
+                        </div>
+                    </div>
+                </div>
+                <!--Page 46-->
+                <div id="page46" class="pages">
+                    <div class="front">
+                        <div id="front46" class="front-cards">
+                            <button id="pocket799" class="pocket"></button>
+                            <button id="pocket800" class="pocket"></button>
+                            <button id="pocket801" class="pocket"></button>
+                            <button id="pocket802" class="pocket"></button>
+                            <button id="pocket803" class="pocket"></button>
+                            <button id="pocket804" class="pocket"></button>
+                            <button id="pocket805" class="pocket"></button>
+                            <button id="pocket806" class="pocket"></button>
+                            <button id="pocket807" class="pocket"></button>
+                        </div>
+                    </div>
+                    <div class="back">
+                        <div id="back46" class="back-cards">
+                            <button id="pocket808" class="pocket"></button>
+                            <button id="pocket809" class="pocket"></button>
+                            <button id="pocket810" class="pocket"></button>
+                            <button id="pocket811" class="pocket"></button>
+                            <button id="pocket812" class="pocket"></button>
+                            <button id="pocket813" class="pocket"></button>
+                            <button id="pocket814" class="pocket"></button>
+                            <button id="pocket815" class="pocket"></button>
+                            <button id="pocket816" class="pocket"></button>
+                        </div>
+                    </div>
+                </div>
+                <!--Page 47-->
+                <div id="page47" class="pages">
+                    <div class="front">
+                        <div id="front47" class="front-cards">
+                            <button id="pocket817" class="pocket"></button>
+                            <button id="pocket818" class="pocket"></button>
+                            <button id="pocket819" class="pocket"></button>
+                            <button id="pocket820" class="pocket"></button>
+                            <button id="pocket821" class="pocket"></button>
+                            <button id="pocket822" class="pocket"></button>
+                            <button id="pocket823" class="pocket"></button>
+                            <button id="pocket824" class="pocket"></button>
+                            <button id="pocket825" class="pocket"></button>
+                        </div>
+                    </div>
+                    <div class="back">
+                        <div id="back47" class="back-cards">
+                            <button id="pocket826" class="pocket"></button>
+                            <button id="pocket827" class="pocket"></button>
+                            <button id="pocket828" class="pocket"></button>
+                            <button id="pocket829" class="pocket"></button>
+                            <button id="pocket830" class="pocket"></button>
+                            <button id="pocket831" class="pocket"></button>
+                            <button id="pocket832" class="pocket"></button>
+                            <button id="pocket833" class="pocket"></button>
+                            <button id="pocket834" class="pocket"></button>
+                        </div>
+                    </div>
+                </div>
+                <!--Page 48-->
+                <div id="page48" class="pages">
+                    <div class="front">
+                        <div id="front48" class="front-cards">
+                            <button id="pocket835" class="pocket"></button>
+                            <button id="pocket836" class="pocket"></button>
+                            <button id="pocket837" class="pocket"></button>
+                            <button id="pocket838" class="pocket"></button>
+                            <button id="pocket839" class="pocket"></button>
+                            <button id="pocket840" class="pocket"></button>
+                            <button id="pocket841" class="pocket"></button>
+                            <button id="pocket842" class="pocket"></button>
+                            <button id="pocket843" class="pocket"></button>
+                        </div>
+                    </div>
+                    <div class="back">
+                        <div id="back48" class="back-cards">
+                            <button id="pocket844" class="pocket"></button>
+                            <button id="pocket845" class="pocket"></button>
+                            <button id="pocket846" class="pocket"></button>
+                            <button id="pocket847" class="pocket"></button>
+                            <button id="pocket848" class="pocket"></button>
+                            <button id="pocket849" class="pocket"></button>
+                            <button id="pocket850" class="pocket"></button>
+                            <button id="pocket851" class="pocket"></button>
+                            <button id="pocket852" class="pocket"></button>
+                        </div>
+                    </div>
+                </div>
+                <!--Page 49-->
+                <div id="page49" class="pages">
+                    <div class="front">
+                        <div id="front49" class="front-cards">
+                            <button id="pocket853" class="pocket"></button>
+                            <button id="pocket854" class="pocket"></button>
+                            <button id="pocket855" class="pocket"></button>
+                            <button id="pocket856" class="pocket"></button>
+                            <button id="pocket857" class="pocket"></button>
+                            <button id="pocket858" class="pocket"></button>
+                            <button id="pocket859" class="pocket"></button>
+                            <button id="pocket860" class="pocket"></button>
+                            <button id="pocket861" class="pocket"></button>
+                        </div>
+                    </div>
+                    <div class="back">
+                        <div id="back49" class="back-cards">
+                            <button id="pocket862" class="pocket"></button>
+                            <button id="pocket863" class="pocket"></button>
+                            <button id="pocket864" class="pocket"></button>
+                            <button id="pocket865" class="pocket"></button>
+                            <button id="pocket866" class="pocket"></button>
+                            <button id="pocket867" class="pocket"></button>
+                            <button id="pocket868" class="pocket"></button>
+                            <button id="pocket869" class="pocket"></button>
+                            <button id="pocket870" class="pocket"></button>
+                        </div>
+                    </div>
+                </div>
+                <!--Page 50-->
+                <div id="page50" class="pages">
+                    <div class="front">
+                        <div id="front50" class="front-cards">
+                            <button id="pocket871" class="pocket"></button>
+                            <button id="pocket872" class="pocket"></button>
+                            <button id="pocket873" class="pocket"></button>
+                            <button id="pocket874" class="pocket"></button>
+                            <button id="pocket875" class="pocket"></button>
+                            <button id="pocket876" class="pocket"></button>
+                            <button id="pocket877" class="pocket"></button>
+                            <button id="pocket878" class="pocket"></button>
+                            <button id="pocket879" class="pocket"></button>
+                        </div>
+                    </div>
+                    <div class="back">
+                        <div id="back50" class="back-cards">
+                            <button id="pocket880" class="pocket"></button>
+                            <button id="pocket881" class="pocket"></button>
+                            <button id="pocket882" class="pocket"></button>
+                            <button id="pocket883" class="pocket"></button>
+                            <button id="pocket884" class="pocket"></button>
+                            <button id="pocket885" class="pocket"></button>
+                            <button id="pocket886" class="pocket"></button>
+                            <button id="pocket887" class="pocket"></button>
+                            <button id="pocket888" class="pocket"></button>
+                        </div>
+                    </div>
+                </div>
+                <!--Page 51-->
+                <div id="page51" class="pages">
+                    <div class="front">
+                        <div id="front51" class="front-cards">
+                            <button id="pocket889" class="pocket"></button>
+                            <button id="pocket890" class="pocket"></button>
+                            <button id="pocket891" class="pocket"></button>
+                            <button id="pocket892" class="pocket"></button>
+                            <button id="pocket893" class="pocket"></button>
+                            <button id="pocket894" class="pocket"></button>
+                            <button id="pocket895" class="pocket"></button>
+                            <button id="pocket896" class="pocket"></button>
+                            <button id="pocket897" class="pocket"></button>
+                        </div>
+                    </div>
+                    <div class="back">
+                        <div id="back51" class="back-cards">
+                            <button id="pocket898" class="pocket"></button>
+                            <button id="pocket899" class="pocket"></button>
+                            <button id="pocket900" class="pocket"></button>
+                            <button id="pocket901" class="pocket"></button>
+                            <button id="pocket902" class="pocket"></button>
+                            <button id="pocket903" class="pocket"></button>
+                            <button id="pocket904" class="pocket"></button>
+                            <button id="pocket905" class="pocket"></button>
+                            <button id="pocket906" class="pocket"></button>
+                        </div>
+                    </div>
+                </div>
+                <!--Page 52-->
+                <div id="page52" class="pages">
+                    <div class="front">
+                        <div id="front52" class="front-cards">
+                            <button id="pocket907" class="pocket"></button>
+                            <button id="pocket908" class="pocket"></button>
+                            <button id="pocket909" class="pocket"></button>
+                            <button id="pocket910" class="pocket"></button>
+                            <button id="pocket911" class="pocket"></button>
+                            <button id="pocket912" class="pocket"></button>
+                            <button id="pocket913" class="pocket"></button>
+                            <button id="pocket914" class="pocket"></button>
+                            <button id="pocket915" class="pocket"></button>
+                        </div>
+                    </div>
+                    <div class="back">
+                        <div id="back52" class="back-cards">
+                            <button id="pocket916" class="pocket"></button>
+                            <button id="pocket917" class="pocket"></button>
+                            <button id="pocket918" class="pocket"></button>
+                            <button id="pocket919" class="pocket"></button>
+                            <button id="pocket920" class="pocket"></button>
+                            <button id="pocket921" class="pocket"></button>
+                            <button id="pocket922" class="pocket"></button>
+                            <button id="pocket923" class="pocket"></button>
+                            <button id="pocket924" class="pocket"></button>
+                        </div>
+                    </div>
+                </div>
+                <!--Page 53-->
+                <div id="page53" class="pages">
+                    <div class="front">
+                        <div id="front53" class="front-cards">
+                            <button id="pocket925" class="pocket"></button>
+                            <button id="pocket926" class="pocket"></button>
+                            <button id="pocket927" class="pocket"></button>
+                            <button id="pocket928" class="pocket"></button>
+                            <button id="pocket929" class="pocket"></button>
+                            <button id="pocket930" class="pocket"></button>
+                            <button id="pocket931" class="pocket"></button>
+                            <button id="pocket932" class="pocket"></button>
+                            <button id="pocket933" class="pocket"></button>
+                        </div>
+                    </div>
+                    <div class="back">
+                        <div id="back53" class="back-cards">
+                            <button id="pocket934" class="pocket"></button>
+                            <button id="pocket935" class="pocket"></button>
+                            <button id="pocket936" class="pocket"></button>
+                            <button id="pocket937" class="pocket"></button>
+                            <button id="pocket938" class="pocket"></button>
+                            <button id="pocket939" class="pocket"></button>
+                            <button id="pocket940" class="pocket"></button>
+                            <button id="pocket941" class="pocket"></button>
+                            <button id="pocket942" class="pocket"></button>
+                        </div>
+                    </div>
+                </div>
+                <!--Page 54-->
+                <div id="page54" class="pages">
+                    <div class="front">
+                        <div id="front54" class="front-cards">
+                            <button id="pocket943" class="pocket"></button>
+                            <button id="pocket944" class="pocket"></button>
+                            <button id="pocket945" class="pocket"></button>
+                            <button id="pocket946" class="pocket"></button>
+                            <button id="pocket947" class="pocket"></button>
+                            <button id="pocket948" class="pocket"></button>
+                            <button id="pocket949" class="pocket"></button>
+                            <button id="pocket950" class="pocket"></button>
+                            <button id="pocket951" class="pocket"></button>
+                        </div>
+                    </div>
+                    <div class="back">
+                        <div id="back54" class="back-cards">
+                            <button id="pocket952" class="pocket"></button>
+                            <button id="pocket953" class="pocket"></button>
+                            <button id="pocket954" class="pocket"></button>
+                            <button id="pocket955" class="pocket"></button>
+                            <button id="pocket956" class="pocket"></button>
+                            <button id="pocket957" class="pocket"></button>
+                            <button id="pocket958" class="pocket"></button>
+                            <button id="pocket959" class="pocket"></button>
+                            <button id="pocket960" class="pocket"></button>
+                        </div>
+                    </div>
+                </div>
+                <!--Page 55-->
+                <div id="page55" class="pages">
+                    <div class="front">
+                        <div id="front55" class="front-cards">
+                            <button id="pocket961" class="pocket"></button>
+                            <button id="pocket962" class="pocket"></button>
+                            <button id="pocket963" class="pocket"></button>
+                            <button id="pocket964" class="pocket"></button>
+                            <button id="pocket965" class="pocket"></button>
+                            <button id="pocket966" class="pocket"></button>
+                            <button id="pocket967" class="pocket"></button>
+                            <button id="pocket968" class="pocket"></button>
+                            <button id="pocket969" class="pocket"></button>
+                        </div>
+                    </div>
+                    <div class="back">
+                        <div id="back55" class="back-cards">
+                            <button id="pocket970" class="pocket"></button>
+                            <button id="pocket971" class="pocket"></button>
+                            <button id="pocket972" class="pocket"></button>
+                            <button id="pocket973" class="pocket"></button>
+                            <button id="pocket974" class="pocket"></button>
+                            <button id="pocket975" class="pocket"></button>
+                            <button id="pocket976" class="pocket"></button>
+                            <button id="pocket977" class="pocket"></button>
+                            <button id="pocket978" class="pocket"></button>
+                        </div>
+                    </div>
+                </div>
+                <!--Page 56-->
+                <div id="page56" class="pages">
+                    <div class="front">
+                        <div id="front56" class="front-cards">
+                            <button id="pocket979" class="pocket"></button>
+                            <button id="pocket980" class="pocket"></button>
+                            <button id="pocket981" class="pocket"></button>
+                            <button id="pocket982" class="pocket"></button>
+                            <button id="pocket983" class="pocket"></button>
+                            <button id="pocket984" class="pocket"></button>
+                            <button id="pocket985" class="pocket"></button>
+                            <button id="pocket986" class="pocket"></button>
+                            <button id="pocket987" class="pocket"></button>
+                        </div>
+                    </div>
+                    <div class="back">
+                        <div id="back56" class="back-cards">
+                            <button id="pocket988" class="pocket"></button>
+                            <button id="pocket989" class="pocket"></button>
+                            <button id="pocket990" class="pocket"></button>
+                            <button id="pocket991" class="pocket"></button>
+                            <button id="pocket992" class="pocket"></button>
+                            <button id="pocket993" class="pocket"></button>
+                            <button id="pocket994" class="pocket"></button>
+                            <button id="pocket995" class="pocket"></button>
+                            <button id="pocket996" class="pocket"></button>
+                        </div>
+                    </div>
+                </div>
+                <!--Page 57-->
+                <div id="page57" class="pages">
+                    <div class="front">
+                        <div id="front57" class="front-cards">
+                            <button id="pocket997" class="pocket"></button>
+                            <button id="pocket998" class="pocket"></button>
+                            <button id="pocket999" class="pocket"></button>
+                            <button id="pocket1000" class="pocket"></button>
+                            <button id="pocket1001" class="pocket"></button>
+                            <button id="pocket1002" class="pocket"></button>
+                            <button id="pocket1003" class="pocket"></button>
+                            <button id="pocket1004" class="pocket"></button>
+                            <button id="pocket1005" class="pocket"></button>
+                        </div>
+                    </div>
+                    <div class="back">
+                        <div id="back57" class="back-cards">
+                            <button id="pocket1006" class="pocket"></button>
+                            <button id="pocket1007" class="pocket"></button>
+                            <button id="pocket1008" class="pocket"></button>
+                            <button id="pocket1009" class="pocket"></button>
+                            <button id="pocket1010" class="pocket"></button>
+                            <button id="pocket1011" class="pocket"></button>
+                            <button id="pocket1012" class="pocket"></button>
+                            <button id="pocket1013" class="pocket"></button>
+                            <button id="pocket1014" class="pocket"></button>
+                        </div>
+                    </div>
+                </div>
+                <!--Page 58-->
+                <div id="page58" class="pages">
+                    <div class="front">
+                        <div id="front58" class="front-cards">
+                            <button id="pocket1015" class="pocket"></button>
+                            <button id="pocket1016" class="pocket"></button>
+                            <button id="pocket1017" class="pocket"></button>
+                            <button id="pocket1018" class="pocket"></button>
+                            <button id="pocket1019" class="pocket"></button>
+                            <button id="pocket1020" class="pocket"></button>
+                            <button id="pocket1021" class="pocket"></button>
+                            <button id="pocket1022" class="pocket"></button>
+                            <button id="pocket1023" class="pocket"></button>
+                        </div>
+                    </div>
+                    <div class="back">
+                        <div id="back58" class="back-cards">
+                            <button id="pocket1024" class="pocket"></button>
+                            <button id="pocket1025" class="pocket"></button>
+                            <button id="pocket1026" class="pocket"></button>
+                            <button id="pocket1027" class="pocket"></button>
+                            <button id="pocket1028" class="pocket"></button>
+                            <button id="pocket1029" class="pocket"></button>
+                            <button id="pocket" class="pocket"></button>
+                            <button id="pocket" class="pocket"></button>
+                            <button id="pocket" class="pocket"></button>
+                        </div>
+                    </div>
+                </div>
+                <!--Page 59-->
+                <div id="page59" class="pages">
+                    <div class="front">
+                        <div id="front59" class="front-cards">
+                            <button id="pocket" class="pocket"></button>
+                            <button id="pocket" class="pocket"></button>
+                            <button id="pocket" class="pocket"></button>
+                            <button id="pocket" class="pocket"></button>
+                            <button id="pocket" class="pocket"></button>
+                            <button id="pocket" class="pocket"></button>
+                            <button id="pocket" class="pocket"></button>
+                            <button id="pocket" class="pocket"></button>
+                            <button id="pocket" class="pocket"></button>
+                        </div>
+                    </div>
+                    <div class="back">
+                        <div id="back59" class="back-cards">
+                            <button id="pocket" class="pocket"></button>
+                            <button id="pocket" class="pocket"></button>
+                            <button id="pocket" class="pocket"></button>
+                            <button id="pocket" class="pocket"></button>
+                            <button id="pocket" class="pocket"></button>
+                            <button id="pocket" class="pocket"></button>
+                            <button id="pocket" class="pocket"></button>
+                            <button id="pocket" class="pocket"></button>
+                            <button id="pocket" class="pocket"></button>
+                        </div>
+                    </div>
+                </div>
+                <!--Page 60-->
+                <div id="page60" class="pages"></div>
+            </div>
+        
+
+        <button id="right" class="pageFlip">
+            <img src="./assets/img/arrowright.png" alt="right arrow" style="width: 100%; height: 100%;">
+        </button>
+
+        <script src="assets/js/main.js"></script>
+
+    </body>

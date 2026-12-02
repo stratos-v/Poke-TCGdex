@@ -1,0 +1,1242 @@
+body {
+    min-height: 100vh;
+    background-image: url('../img/background.png');
+    background-size: cover;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-family: Arial, sans-serif;
+}
+
+.pIndicator {
+    margin-bottom: 1%;
+    color: white;
+    text-shadow: 0px 0px 12px rgb(0, 0, 0);
+}
+
+.center {
+    height: 20%;
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    margin-bottom: 3%;
+}
+
+.binder {
+    width: 100%;
+    aspect-ratio: 596 / 832;
+    position: relative;
+    align-items: center;
+    perspective: 1500px;
+    transition: transform 1s;
+}
+
+.pages {
+    width: 100%;
+    height: 100%;
+    position:absolute;
+    perspective: 1500px;
+    z-index: 0;
+}
+
+.front, .back {
+    background-color: white;
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    transform-origin: left;
+    transition: transform 1s;
+    display: flex;
+    align-items: center;
+    text-align: center;
+    background-image: url('../img/page.png');
+}
+
+#cover .front {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background-image: url('../img/cover.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+#cover .front h1 {
+    font-size: 3vw;
+    padding-top: 40%;
+    text-align: center;
+}
+
+#back0{background-image: url('../img/page.png');}
+
+.flip .front, .flip .back {
+    transform: rotateY(-180deg);
+}
+
+.front {
+    z-index: 2;
+    backface-visibility: hidden;
+    border-left: 2px solid black;
+}
+
+.back {
+    z-index: 1;
+}
+
+.front-cards, .back-cards {
+    width: 100%;
+    height: 100%;
+    justify-content: center;
+    place-content: center;
+    display:grid;
+    grid-template-columns: repeat(3, 27%);
+    grid-template-rows: repeat(3, 27%);
+    column-gap: 5%;
+    row-gap: 4%;
+    background-color: transparent;
+}
+
+.back-cards {
+    transform: rotateY(180deg);
+}
+
+.pocket {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    place-content: center;
+    align-items: center;
+    text-align: center;
+    line-height: 2;
+    color: white;
+    font-size: 1vw;
+    border: none;
+    outline: 2px solid gray;
+    background-color: transparent;
+    background-size: 50%, 100%;
+    background-position: 50% 18% , center;
+    background-repeat: no-repeat;
+}
+
+.pocketCustom {
+    background-size: cover;
+}
+
+.pocketEmpty {
+    background-image: none !important; 
+}
+
+div {
+    transition-property: transform;
+    transition-duration: 2s;
+}
+
+.pageFlip {
+    width: 15%;
+    aspect-ratio: 1 / 1;
+    margin: 16%;
+    border-radius: 50%;
+    background-color: transparent;
+    border: none;
+}
+
+button:hover {
+    background-color: rgb(150, 150, 150);
+}
+
+button.pageFlip:hover {
+    background-color: rgb(229, 255, 0);
+}
+
+#cover {
+    z-index: 3;
+}
+
+#page1 {
+    z-index: 2;
+}
+
+#page2 {
+    z-index: 1;
+}
+
+.cardImg {
+    font-size: 0;
+}
+
+[popover]{
+    position: absolute;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(0, 0, 0, 0.3);
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    flex-direction: row;
+}
+
+[popover]:popover-open {
+    display: flex;
+}
+
+.popoverTitle {
+    font-size: 3vw;
+    color: white;
+    text-shadow: 0px 0px 12px black;
+    text-align: left;
+    margin-bottom: 2%;
+}
+
+#uploadBtn {
+    background-color: rgb(150, 150, 150);
+    border: none;
+    color: white;
+    margin-bottom: 2%;
+}
+
+.popoverImg {
+    width: 25%;
+    aspect-ratio: 596 / 832;
+    display: flex;
+    background-size: cover;
+    background-size: 50%, 100%;
+    background-position: 50% 18% , center;
+    background-repeat: no-repeat;
+    margin-bottom: 2%;
+    margin-right: 2%;
+}
+
+
+
+#pocket1.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/001.png"), url('../img/leafcard.png');}
+#pocket2.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/002.png"), url('../img/leafcard.png');}
+#pocket3.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/003.png"), url('../img/leafcard.png');}
+#pocket4.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/004.png"), url('../img/firecard.png');}
+#pocket5.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/005.png"), url('../img/firecard.png');}
+#pocket6.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/006.png"), url('../img/firecard.png');}
+#pocket7.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/007.png"), url('../img/watercard.png');}
+#pocket8.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/008.png"), url('../img/watercard.png');}
+#pocket9.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/009.png"), url('../img/watercard.png');}
+#pocket10.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/010.png"), url('../img/leafcard.png');}
+#pocket11.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/011.png"), url('../img/leafcard.png');}
+#pocket12.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/012.png"), url('../img/leafcard.png');}
+#pocket13.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/013.png"), url('../img/leafcard.png');}
+#pocket14.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/014.png"), url('../img/leafcard.png');}
+#pocket15.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/015.png"), url('../img/leafcard.png');}
+#pocket16.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/016.png"), url('../img/colorlesscard.png');}
+#pocket17.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/017.png"), url('../img/colorlesscard.png');}
+#pocket18.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/018.png"), url('../img/colorlesscard.png');}
+#pocket19.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/019.png"), url('../img/colorlesscard.png');}
+#pocket20.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/020.png"), url('../img/colorlesscard.png');}
+#pocket21.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/021.png"), url('../img/colorlesscard.png');}
+#pocket22.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/022.png"), url('../img/colorlesscard.png');}
+#pocket23.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/023.png"), url('../img/darkcard.png');}
+#pocket24.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/024.png"), url('../img/darkcard.png');}
+#pocket25.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/025.png"), url('../img/lightningcard.png');}
+#pocket26.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/026.png"), url('../img/lightningcard.png');}
+#pocket27.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/027.png"), url('../img/fightingcard.png');}
+#pocket28.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/028.png"), url('../img/fightingcard.png');}
+#pocket29.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/029.png"), url('../img/darkcard.png');}
+#pocket30.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/030.png"), url('../img/darkcard.png');}
+#pocket31.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/031.png"), url('../img/darkcard.png');}
+#pocket32.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/032.png"), url('../img/darkcard.png');}
+#pocket33.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/033.png"), url('../img/darkcard.png');}
+#pocket34.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/034.png"), url('../img/darkcard.png');}
+#pocket35.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/035.png"), url('../img/psychiccard.png');}
+#pocket36.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/036.png"), url('../img/psychiccard.png');}
+#pocket37.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/037.png"), url('../img/firecard.png');}
+#pocket38.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/038.png"), url('../img/firecard.png');}
+#pocket39.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/039.png"), url('../img/colorlesscard.png');}
+#pocket40.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/040.png"), url('../img/colorlesscard.png');}
+#pocket41.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/041.png"), url('../img/darkcard.png');}
+#pocket42.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/042.png"), url('../img/darkcard.png');}
+#pocket43.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/043.png"), url('../img/leafcard.png');}
+#pocket44.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/044.png"), url('../img/leafcard.png');}
+#pocket45.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/045.png"), url('../img/leafcard.png');}
+#pocket46.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/046.png"), url('../img/leafcard.png');}
+#pocket47.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/047.png"), url('../img/leafcard.png');}
+#pocket48.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/048.png"), url('../img/leafcard.png');}
+#pocket49.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/049.png"), url('../img/leafcard.png');}
+#pocket50.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/050.png"), url('../img/fightingcard.png');}
+#pocket51.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/051.png"), url('../img/fightingcard.png');}
+#pocket52.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/052.png"), url('../img/colorlesscard.png');}
+#pocket53.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/053.png"), url('../img/colorlesscard.png');}
+#pocket54.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/054.png"), url('../img/watercard.png');}
+#pocket55.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/055.png"), url('../img/watercard.png');}
+#pocket56.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/056.png"), url('../img/fightingcard.png');}
+#pocket57.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/057.png"), url('../img/fightingcard.png');}
+#pocket58.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/058.png"), url('../img/firecard.png');}
+#pocket59.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/059.png"), url('../img/firecard.png');}
+#pocket60.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/060.png"), url('../img/watercard.png');}
+#pocket61.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/061.png"), url('../img/watercard.png');}
+#pocket62.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/062.png"), url('../img/watercard.png');}
+#pocket63.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/063.png"), url('../img/psychiccard.png');}
+#pocket64.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/064.png"), url('../img/psychiccard.png');}
+#pocket65.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/065.png"), url('../img/psychiccard.png');}
+#pocket66.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/066.png"), url('../img/fightingcard.png');}
+#pocket67.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/067.png"), url('../img/fightingcard.png');}
+#pocket68.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/068.png"), url('../img/fightingcard.png');}
+#pocket69.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/069.png"), url('../img/leafcard.png');}
+#pocket70.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/070.png"), url('../img/leafcard.png');}
+#pocket71.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/071.png"), url('../img/leafcard.png');}
+#pocket72.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/072.png"), url('../img/watercard.png');}
+#pocket73.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/073.png"), url('../img/watercard.png');}
+#pocket74.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/074.png"), url('../img/fightingcard.png');}
+#pocket75.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/075.png"), url('../img/fightingcard.png');}
+#pocket76.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/076.png"), url('../img/fightingcard.png');}
+#pocket77.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/077.png"), url('../img/firecard.png');}
+#pocket78.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/078.png"), url('../img/firecard.png');}
+#pocket79.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/079.png"), url('../img/watercard.png');}
+#pocket80.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/080.png"), url('../img/watercard.png');}
+#pocket81.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/081.png"), url('../img/lightningcard.png');}
+#pocket82.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/082.png"), url('../img/lightningcard.png');}
+#pocket83.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/083.png"), url('../img/colorlesscard.png');}
+#pocket84.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/084.png"), url('../img/colorlesscard.png');}
+#pocket85.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/085.png"), url('../img/colorlesscard.png');}
+#pocket86.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/086.png"), url('../img/watercard.png');}
+#pocket87.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/087.png"), url('../img/watercard.png');}
+#pocket88.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/088.png"), url('../img/darkcard.png');}
+#pocket89.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/089.png"), url('../img/darkcard.png');}
+#pocket90.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/090.png"), url('../img/watercard.png');}
+#pocket91.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/091.png"), url('../img/watercard.png');}
+#pocket92.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/092.png"), url('../img/psychiccard.png');}
+#pocket93.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/093.png"), url('../img/psychiccard.png');}
+#pocket94.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/094.png"), url('../img/psychiccard.png');}
+#pocket95.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/095.png"), url('../img/fightingcard.png');}
+#pocket96.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/096.png"), url('../img/psychiccard.png');}
+#pocket97.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/097.png"), url('../img/psychiccard.png');}
+#pocket98.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/098.png"), url('../img/watercard.png');}
+#pocket99.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/099.png"), url('../img/watercard.png');}
+#pocket100.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/100.png"), url('../img/lightningcard.png');}
+#pocket101.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/101.png"), url('../img/lightningcard.png');}
+#pocket102.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/102.png"), url('../img/leafcard.png');}
+#pocket103.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/103.png"), url('../img/leafcard.png');}
+#pocket104.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/104.png"), url('../img/fightingcard.png');}
+#pocket105.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/105.png"), url('../img/fightingcard.png');}
+#pocket106.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/106.png"), url('../img/fightingcard.png');}
+#pocket107.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/107.png"), url('../img/fightingcard.png');}
+#pocket108.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/108.png"), url('../img/colorlesscard.png');}
+#pocket109.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/109.png"), url('../img/darkcard.png');}
+#pocket110.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/110.png"), url('../img/darkcard.png');}
+#pocket111.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/111.png"), url('../img/fightingcard.png');}
+#pocket112.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/112.png"), url('../img/fightingcard.png');}
+#pocket113.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/113.png"), url('../img/colorlesscard.png');}
+#pocket114.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/114.png"), url('../img/leafcard.png');}
+#pocket115.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/115.png"), url('../img/colorlesscard.png');}
+#pocket116.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/116.png"), url('../img/watercard.png');}
+#pocket117.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/117.png"), url('../img/watercard.png');}
+#pocket118.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/118.png"), url('../img/watercard.png');}
+#pocket119.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/119.png"), url('../img/watercard.png');}
+#pocket120.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/120.png"), url('../img/watercard.png');}
+#pocket121.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/121.png"), url('../img/watercard.png');}
+#pocket122.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/122.png"), url('../img/psychiccard.png');}
+#pocket123.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/123.png"), url('../img/leafcard.png');}
+#pocket124.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/124.png"), url('../img/watercard.png');}
+#pocket125.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/125.png"), url('../img/lightningcard.png');}
+#pocket126.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/126.png"), url('../img/firecard.png');}
+#pocket127.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/127.png"), url('../img/leafcard.png');}
+#pocket128.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/128.png"), url('../img/colorlesscard.png');}
+#pocket129.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/129.png"), url('../img/watercard.png');}
+#pocket130.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/130.png"), url('../img/watercard.png');}
+#pocket131.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/131.png"), url('../img/watercard.png');}
+#pocket132.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/132.png"), url('../img/colorlesscard.png');}
+#pocket133.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/133.png"), url('../img/colorlesscard.png');}
+#pocket134.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/134.png"), url('../img/watercard.png');}
+#pocket135.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/135.png"), url('../img/lightningcard.png');}
+#pocket136.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/136.png"), url('../img/firecard.png');}
+#pocket137.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/137.png"), url('../img/colorlesscard.png');}
+#pocket138.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/138.png"), url('../img/fightingcard.png');}
+#pocket139.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/139.png"), url('../img/fightingcard.png');}
+#pocket140.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/140.png"), url('../img/fightingcard.png');}
+#pocket141.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/141.png"), url('../img/fightingcard.png');}
+#pocket142.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/142.png"), url('../img/fightingcard.png');}
+#pocket143.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/143.png"), url('../img/colorlesscard.png');}
+#pocket144.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/144.png"), url('../img/watercard.png');}
+#pocket145.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/145.png"), url('../img/lightningcard.png');}
+#pocket146.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/146.png"), url('../img/firecard.png');}
+#pocket147.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/147.png"), url('../img/dragoncard.png');}
+#pocket148.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/148.png"), url('../img/dragoncard.png');}
+#pocket149.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/149.png"), url('../img/dragoncard.png');}
+#pocket150.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/150.png"), url('../img/psychiccard.png');}
+#pocket151.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/151.png"), url('../img/psychiccard.png');}
+#pocket152.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/152.png"), url('../img/leafcard.png');}
+#pocket153.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/153.png"), url('../img/leafcard.png');}
+#pocket154.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/154.png"), url('../img/leafcard.png');}
+#pocket155.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/155.png"), url('../img/firecard.png');}
+#pocket156.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/156.png"), url('../img/firecard.png');}
+#pocket157.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/157.png"), url('../img/firecard.png');}
+#pocket158.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/158.png"), url('../img/watercard.png');}
+#pocket159.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/159.png"), url('../img/watercard.png');}
+#pocket160.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/160.png"), url('../img/watercard.png');}
+#pocket161.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/161.png"), url('../img/colorlesscard.png');}
+#pocket162.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/162.png"), url('../img/colorlesscard.png');}
+#pocket163.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/163.png"), url('../img/colorlesscard.png');}
+#pocket164.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/164.png"), url('../img/colorlesscard.png');}
+#pocket165.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/165.png"), url('../img/leafcard.png');}
+#pocket166.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/166.png"), url('../img/leafcard.png');}
+#pocket167.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/167.png"), url('../img/leafcard.png');}
+#pocket168.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/168.png"), url('../img/leafcard.png');}
+#pocket169.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/169.png"), url('../img/darkcard.png');}
+#pocket170.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/170.png"), url('../img/watercard.png');}
+#pocket171.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/171.png"), url('../img/watercard.png');}
+#pocket172.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/172.png"), url('../img/lightningcard.png');}
+#pocket173.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/173.png"), url('../img/psychiccard.png');}
+#pocket174.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/174.png"), url('../img/colorlesscard.png');}
+#pocket175.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/175.png"), url('../img/psychiccard.png');}
+#pocket176.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/176.png"), url('../img/psychiccard.png');}
+#pocket177.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/177.png"), url('../img/psychiccard.png');}
+#pocket178.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/178.png"), url('../img/psychiccard.png');}
+#pocket179.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/179.png"), url('../img/lightningcard.png');}
+#pocket180.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/180.png"), url('../img/lightningcard.png');}
+#pocket181.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/181.png"), url('../img/lightningcard.png');}
+#pocket182.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/182.png"), url('../img/leafcard.png');}
+#pocket183.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/183.png"), url('../img/watercard.png');}
+#pocket184.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/184.png"), url('../img/watercard.png');}
+#pocket185.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/185.png"), url('../img/fightingcard.png');}
+#pocket186.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/186.png"), url('../img/watercard.png');}
+#pocket187.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/187.png"), url('../img/leafcard.png');}
+#pocket188.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/188.png"), url('../img/leafcard.png');}
+#pocket189.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/189.png"), url('../img/leafcard.png');}
+#pocket190.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/190.png"), url('../img/colorlesscard.png');}
+#pocket191.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/191.png"), url('../img/leafcard.png');}
+#pocket192.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/192.png"), url('../img/leafcard.png');}
+#pocket193.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/193.png"), url('../img/leafcard.png');}
+#pocket194.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/194.png"), url('../img/watercard.png');}
+#pocket195.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/195.png"), url('../img/watercard.png');}
+#pocket196.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/196.png"), url('../img/psychiccard.png');}
+#pocket197.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/197.png"), url('../img/darkcard.png');}
+#pocket198.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/198.png"), url('../img/darkcard.png');}
+#pocket199.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/199.png"), url('../img/watercard.png');}
+#pocket200.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/200.png"), url('../img/psychiccard.png');}
+#pocket201.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/201.png"), url('../img/psychiccard.png');}
+#pocket202.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/202.png"), url('../img/psychiccard.png');}
+#pocket203.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/203.png"), url('../img/colorlesscard.png');}
+#pocket204.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/204.png"), url('../img/leafcard.png');}
+#pocket205.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/205.png"), url('../img/leafcard.png');}
+#pocket206.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/206.png"), url('../img/colorlesscard.png');}
+#pocket207.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/207.png"), url('../img/fightingcard.png');}
+#pocket208.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/208.png"), url('../img/metalcard.png');}
+#pocket209.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/209.png"), url('../img/psychiccard.png');}
+#pocket210.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/210.png"), url('../img/psychiccard.png');}
+#pocket211.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/211.png"), url('../img/watercard.png');}
+#pocket212.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/212.png"), url('../img/leafcard.png');}
+#pocket213.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/213.png"), url('../img/leafcard.png');}
+#pocket214.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/214.png"), url('../img/leafcard.png');}
+#pocket215.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/215.png"), url('../img/darkcard.png');}
+#pocket216.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/216.png"), url('../img/colorlesscard.png');}
+#pocket217.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/217.png"), url('../img/colorlesscard.png');}
+#pocket218.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/218.png"), url('../img/firecard.png');}
+#pocket219.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/219.png"), url('../img/firecard.png');}
+#pocket220.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/220.png"), url('../img/watercard.png');}
+#pocket221.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/221.png"), url('../img/watercard.png');}
+#pocket222.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/222.png"), url('../img/watercard.png');}
+#pocket223.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/223.png"), url('../img/watercard.png');}
+#pocket224.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/224.png"), url('../img/watercard.png');}
+#pocket225.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/225.png"), url('../img/watercard.png');}
+#pocket226.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/226.png"), url('../img/watercard.png');}
+#pocket227.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/227.png"), url('../img/metalcard.png');}
+#pocket228.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/228.png"), url('../img/darkcard.png');}
+#pocket229.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/229.png"), url('../img/darkcard.png');}
+#pocket230.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/230.png"), url('../img/watercard.png');}
+#pocket231.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/231.png"), url('../img/fightingcard.png');}
+#pocket232.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/232.png"), url('../img/fightingcard.png');}
+#pocket233.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/233.png"), url('../img/colorlesscard.png');}
+#pocket234.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/234.png"), url('../img/colorlesscard.png');}
+#pocket235.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/235.png"), url('../img/colorlesscard.png');}
+#pocket236.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/236.png"), url('../img/fightingcard.png');}
+#pocket237.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/237.png"), url('../img/fightingcard.png');}
+#pocket238.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/238.png"), url('../img/watercard.png');}
+#pocket239.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/239.png"), url('../img/lightningcard.png');}
+#pocket240.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/240.png"), url('../img/firecard.png');}
+#pocket241.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/241.png"), url('../img/colorlesscard.png');}
+#pocket242.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/242.png"), url('../img/colorlesscard.png');}
+#pocket243.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/243.png"), url('../img/lightningcard.png');}
+#pocket244.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/244.png"), url('../img/firecard.png');}
+#pocket245.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/245.png"), url('../img/watercard.png');}
+#pocket246.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/246.png"), url('../img/fightingcard.png');}
+#pocket247.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/247.png"), url('../img/fightingcard.png');}
+#pocket248.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/248.png"), url('../img/fightingcard.png');}
+#pocket249.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/249.png"), url('../img/psychiccard.png');}
+#pocket250.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/250.png"), url('../img/firecard.png');}
+#pocket251.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/251.png"), url('../img/psychiccard.png');}
+#pocket252.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/252.png"), url('../img/leafcard.png');}
+#pocket253.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/253.png"), url('../img/leafcard.png');}
+#pocket254.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/254.png"), url('../img/leafcard.png');}
+#pocket255.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/255.png"), url('../img/firecard.png');}
+#pocket256.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/256.png"), url('../img/firecard.png');}
+#pocket257.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/257.png"), url('../img/firecard.png');}
+#pocket258.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/258.png"), url('../img/watercard.png');}
+#pocket259.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/259.png"), url('../img/watercard.png');}
+#pocket260.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/260.png"), url('../img/watercard.png');}
+#pocket261.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/261.png"), url('../img/darkcard.png');}
+#pocket262.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/262.png"), url('../img/darkcard.png');}
+#pocket263.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/263.png"), url('../img/colorlesscard.png');}
+#pocket264.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/264.png"), url('../img/colorlesscard.png');}
+#pocket265.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/265.png"), url('../img/leafcard.png');}
+#pocket266.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/266.png"), url('../img/leafcard.png');}
+#pocket267.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/267.png"), url('../img/leafcard.png');}
+#pocket268.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/268.png"), url('../img/leafcard.png');}
+#pocket269.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/269.png"), url('../img/leafcard.png');}
+#pocket270.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/270.png"), url('../img/watercard.png');}
+#pocket271.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/271.png"), url('../img/watercard.png');}
+#pocket272.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/272.png"), url('../img/watercard.png');}
+#pocket273.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/273.png"), url('../img/leafcard.png');}
+#pocket274.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/274.png"), url('../img/leafcard.png');}
+#pocket275.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/275.png"), url('../img/leafcard.png');}
+#pocket276.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/276.png"), url('../img/colorlesscard.png');}
+#pocket277.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/277.png"), url('../img/colorlesscard.png');}
+#pocket278.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/278.png"), url('../img/watercard.png');}
+#pocket279.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/279.png"), url('../img/watercard.png');}
+#pocket280.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/280.png"), url('../img/psychiccard.png');}
+#pocket281.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/281.png"), url('../img/psychiccard.png');}
+#pocket282.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/282.png"), url('../img/psychiccard.png');}
+#pocket283.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/283.png"), url('../img/leafcard.png');}
+#pocket284.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/284.png"), url('../img/leafcard.png');}
+#pocket285.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/285.png"), url('../img/leafcard.png');}
+#pocket286.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/286.png"), url('../img/leafcard.png');}
+#pocket287.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/287.png"), url('../img/colorlesscard.png');}
+#pocket288.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/288.png"), url('../img/colorlesscard.png');}
+#pocket289.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/289.png"), url('../img/colorlesscard.png');}
+#pocket290.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/290.png"), url('../img/leafcard.png');}
+#pocket291.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/291.png"), url('../img/leafcard.png');}
+#pocket292.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/292.png"), url('../img/leafcard.png');}
+#pocket293.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/293.png"), url('../img/colorlesscard.png');}
+#pocket294.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/294.png"), url('../img/colorlesscard.png');}
+#pocket295.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/295.png"), url('../img/colorlesscard.png');}
+#pocket296.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/296.png"), url('../img/fightingcard.png');}
+#pocket297.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/297.png"), url('../img/fightingcard.png');}
+#pocket298.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/298.png"), url('../img/colorlesscard.png');}
+#pocket299.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/299.png"), url('../img/fightingcard.png');}
+#pocket300.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/300.png"), url('../img/colorlesscard.png');}
+#pocket301.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/301.png"), url('../img/colorlesscard.png');}
+#pocket302.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/302.png"), url('../img/darkcard.png');}
+#pocket303.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/303.png"), url('../img/metalcard.png');}
+#pocket304.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/304.png"), url('../img/metalcard.png');}
+#pocket305.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/305.png"), url('../img/metalcard.png');}
+#pocket306.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/306.png"), url('../img/metalcard.png');}
+#pocket307.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/307.png"), url('../img/fightingcard.png');}
+#pocket308.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/308.png"), url('../img/fightingcard.png');}
+#pocket309.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/309.png"), url('../img/lightningcard.png');}
+#pocket310.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/310.png"), url('../img/lightningcard.png');}
+#pocket311.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/311.png"), url('../img/lightningcard.png');}
+#pocket312.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/312.png"), url('../img/lightningcard.png');}
+#pocket313.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/313.png"), url('../img/leafcard.png');}
+#pocket314.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/314.png"), url('../img/leafcard.png');}
+#pocket315.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/315.png"), url('../img/leafcard.png');}
+#pocket316.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/316.png"), url('../img/darkcard.png');}
+#pocket317.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/317.png"), url('../img/darkcard.png');}
+#pocket318.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/318.png"), url('../img/watercard.png');}
+#pocket319.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/319.png"), url('../img/watercard.png');}
+#pocket320.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/320.png"), url('../img/watercard.png');}
+#pocket321.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/321.png"), url('../img/watercard.png');}
+#pocket322.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/322.png"), url('../img/firecard.png');}
+#pocket323.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/323.png"), url('../img/firecard.png');}
+#pocket324.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/324.png"), url('../img/firecard.png');}
+#pocket325.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/325.png"), url('../img/psychiccard.png');}
+#pocket326.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/326.png"), url('../img/psychiccard.png');}
+#pocket327.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/327.png"), url('../img/colorlesscard.png');}
+#pocket328.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/328.png"), url('../img/fightingcard.png');}
+#pocket329.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/329.png"), url('../img/fightingcard.png');}
+#pocket330.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/330.png"), url('../img/fightingcard.png');}
+#pocket331.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/331.png"), url('../img/leafcard.png');}
+#pocket332.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/332.png"), url('../img/leafcard.png');}
+#pocket333.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/333.png"), url('../img/colorlesscard.png');}
+#pocket334.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/334.png"), url('../img/dragoncard.png');}
+#pocket335.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/335.png"), url('../img/colorlesscard.png');}
+#pocket336.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/336.png"), url('../img/darkcard.png');}
+#pocket337.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/337.png"), url('../img/fightingcard.png');}
+#pocket338.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/338.png"), url('../img/fightingcard.png');}
+#pocket339.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/339.png"), url('../img/watercard.png');}
+#pocket340.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/340.png"), url('../img/watercard.png');}
+#pocket341.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/341.png"), url('../img/watercard.png');}
+#pocket342.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/342.png"), url('../img/watercard.png');}
+#pocket343.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/343.png"), url('../img/fightingcard.png');}
+#pocket344.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/344.png"), url('../img/fightingcard.png');}
+#pocket345.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/345.png"), url('../img/fightingcard.png');}
+#pocket346.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/346.png"), url('../img/fightingcard.png');}
+#pocket347.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/347.png"), url('../img/fightingcard.png');}
+#pocket348.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/348.png"), url('../img/fightingcard.png');}
+#pocket349.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/349.png"), url('../img/watercard.png');}
+#pocket350.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/350.png"), url('../img/watercard.png');}
+#pocket351.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/351.png"), url('../img/colorlesscard.png');}
+#pocket352.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/352.png"), url('../img/colorlesscard.png');}
+#pocket353.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/353.png"), url('../img/psychiccard.png');}
+#pocket354.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/354.png"), url('../img/psychiccard.png');}
+#pocket355.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/355.png"), url('../img/psychiccard.png');}
+#pocket356.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/356.png"), url('../img/psychiccard.png');}
+#pocket357.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/357.png"), url('../img/leafcard.png');}
+#pocket358.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/358.png"), url('../img/psychiccard.png');}
+#pocket359.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/359.png"), url('../img/darkcard.png');}
+#pocket360.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/360.png"), url('../img/psychiccard.png');}
+#pocket361.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/361.png"), url('../img/watercard.png');}
+#pocket362.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/362.png"), url('../img/watercard.png');}
+#pocket363.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/363.png"), url('../img/watercard.png');}
+#pocket364.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/364.png"), url('../img/watercard.png');}
+#pocket365.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/365.png"), url('../img/watercard.png');}
+#pocket366.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/366.png"), url('../img/watercard.png');}
+#pocket367.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/367.png"), url('../img/watercard.png');}
+#pocket368.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/368.png"), url('../img/watercard.png');}
+#pocket369.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/369.png"), url('../img/watercard.png');}
+#pocket370.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/370.png"), url('../img/watercard.png');}
+#pocket371.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/371.png"), url('../img/dragoncard.png');}
+#pocket372.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/372.png"), url('../img/dragoncard.png');}
+#pocket373.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/373.png"), url('../img/dragoncard.png');}
+#pocket374.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/374.png"), url('../img/metalcard.png');}
+#pocket375.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/375.png"), url('../img/metalcard.png');}
+#pocket376.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/376.png"), url('../img/metalcard.png');}
+#pocket377.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/377.png"), url('../img/fightingcard.png');}
+#pocket378.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/378.png"), url('../img/watercard.png');}
+#pocket379.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/379.png"), url('../img/metalcard.png');}
+#pocket380.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/380.png"), url('../img/dragoncard.png');}
+#pocket381.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/381.png"), url('../img/dragoncard.png');}
+#pocket382.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/382.png"), url('../img/watercard.png');}
+#pocket383.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/383.png"), url('../img/fightingcard.png');}
+#pocket384.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/384.png"), url('../img/dragoncard.png');}
+#pocket385.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/385.png"), url('../img/metalcard.png');}
+#pocket386.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/386.png"), url('../img/psychiccard.png');}
+#pocket387.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/387.png"), url('../img/leafcard.png');}
+#pocket388.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/388.png"), url('../img/leafcard.png');}
+#pocket389.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/389.png"), url('../img/leafcard.png');}
+#pocket390.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/390.png"), url('../img/firecard.png');}
+#pocket391.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/391.png"), url('../img/firecard.png');}
+#pocket392.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/392.png"), url('../img/firecard.png');}
+#pocket393.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/393.png"), url('../img/watercard.png');}
+#pocket394.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/394.png"), url('../img/watercard.png');}
+#pocket395.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/395.png"), url('../img/watercard.png');}
+#pocket396.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/396.png"), url('../img/colorlesscard.png');}
+#pocket397.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/397.png"), url('../img/colorlesscard.png');}
+#pocket398.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/398.png"), url('../img/colorlesscard.png');}
+#pocket399.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/399.png"), url('../img/colorlesscard.png');}
+#pocket400.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/400.png"), url('../img/colorlesscard.png');}
+#pocket401.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/401.png"), url('../img/leafcard.png');}
+#pocket402.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/402.png"), url('../img/leafcard.png');}
+#pocket403.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/403.png"), url('../img/lightningcard.png');}
+#pocket404.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/404.png"), url('../img/lightningcard.png');}
+#pocket405.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/405.png"), url('../img/lightningcard.png');}
+#pocket406.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/406.png"), url('../img/leafcard.png');}
+#pocket407.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/407.png"), url('../img/leafcard.png');}
+#pocket408.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/408.png"), url('../img/fightingcard.png');}
+#pocket409.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/409.png"), url('../img/fightingcard.png');}
+#pocket410.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/410.png"), url('../img/fightingcard.png');}
+#pocket411.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/411.png"), url('../img/fightingcard.png');}
+#pocket412.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/412.png"), url('../img/leafcard.png');}
+#pocket413.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/413.png"), url('../img/leafcard.png');}
+#pocket414.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/414.png"), url('../img/leafcard.png');}
+#pocket415.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/415.png"), url('../img/leafcard.png');}
+#pocket416.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/416.png"), url('../img/leafcard.png');}
+#pocket417.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/417.png"), url('../img/lightningcard.png');}
+#pocket418.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/418.png"), url('../img/watercard.png');}
+#pocket419.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/419.png"), url('../img/watercard.png');}
+#pocket420.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/420.png"), url('../img/leafcard.png');}
+#pocket421.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/421.png"), url('../img/leafcard.png');}
+#pocket422.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/422.png"), url('../img/watercard.png');}
+#pocket423.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/423.png"), url('../img/watercard.png');}
+#pocket424.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/424.png"), url('../img/colorlesscard.png');}
+#pocket425.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/425.png"), url('../img/psychiccard.png');}
+#pocket426.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/426.png"), url('../img/psychiccard.png');}
+#pocket427.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/427.png"), url('../img/colorlesscard.png');}
+#pocket428.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/428.png"), url('../img/colorlesscard.png');}
+#pocket429.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/429.png"), url('../img/psychiccard.png');}
+#pocket430.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/430.png"), url('../img/darkcard.png');}
+#pocket431.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/431.png"), url('../img/colorlesscard.png');}
+#pocket432.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/432.png"), url('../img/colorlesscard.png');}
+#pocket433.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/433.png"), url('../img/psychiccard.png');}
+#pocket434.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/434.png"), url('../img/darkcard.png');}
+#pocket435.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/435.png"), url('../img/darkcard.png');}
+#pocket436.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/436.png"), url('../img/metalcard.png');}
+#pocket437.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/437.png"), url('../img/metalcard.png');}
+#pocket438.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/438.png"), url('../img/fightingcard.png');}
+#pocket439.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/439.png"), url('../img/psychiccard.png');}
+#pocket440.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/440.png"), url('../img/colorlesscard.png');}
+#pocket441.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/441.png"), url('../img/colorlesscard.png');}
+#pocket442.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/442.png"), url('../img/psychiccard.png');}
+#pocket443.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/443.png"), url('../img/dragoncard.png');}
+#pocket444.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/444.png"), url('../img/dragoncard.png');}
+#pocket445.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/445.png"), url('../img/dragoncard.png');}
+#pocket446.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/446.png"), url('../img/colorlesscard.png');}
+#pocket447.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/447.png"), url('../img/fightingcard.png');}
+#pocket448.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/448.png"), url('../img/fightingcard.png');}
+#pocket449.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/449.png"), url('../img/fightingcard.png');}
+#pocket450.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/450.png"), url('../img/fightingcard.png');}
+#pocket451.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/451.png"), url('../img/darkcard.png');}
+#pocket452.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/452.png"), url('../img/darkcard.png');}
+#pocket453.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/453.png"), url('../img/darkcard.png');}
+#pocket454.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/454.png"), url('../img/darkcard.png');}
+#pocket455.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/455.png"), url('../img/leafcard.png');}
+#pocket456.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/456.png"), url('../img/watercard.png');}
+#pocket457.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/457.png"), url('../img/watercard.png');}
+#pocket458.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/458.png"), url('../img/watercard.png');}
+#pocket459.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/459.png"), url('../img/leafcard.png');}
+#pocket460.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/460.png"), url('../img/leafcard.png');}
+#pocket461.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/461.png"), url('../img/darkcard.png');}
+#pocket462.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/462.png"), url('../img/lightningcard.png');}
+#pocket463.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/463.png"), url('../img/colorlesscard.png');}
+#pocket464.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/464.png"), url('../img/fightingcard.png');}
+#pocket465.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/465.png"), url('../img/leafcard.png');}
+#pocket466.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/466.png"), url('../img/lightningcard.png');}
+#pocket467.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/467.png"), url('../img/firecard.png');}
+#pocket468.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/468.png"), url('../img/psychiccard.png');}
+#pocket469.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/469.png"), url('../img/leafcard.png');}
+#pocket470.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/470.png"), url('../img/leafcard.png');}
+#pocket471.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/471.png"), url('../img/watercard.png');}
+#pocket472.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/472.png"), url('../img/fightingcard.png');}
+#pocket473.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/473.png"), url('../img/watercard.png');}
+#pocket474.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/474.png"), url('../img/colorlesscard.png');}
+#pocket475.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/475.png"), url('../img/psychiccard.png');}
+#pocket476.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/476.png"), url('../img/fightingcard.png');}
+#pocket477.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/477.png"), url('../img/psychiccard.png');}
+#pocket478.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/478.png"), url('../img/watercard.png');}
+#pocket479.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/479.png"), url('../img/lightningcard.png');}
+#pocket480.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/480.png"), url('../img/psychiccard.png');}
+#pocket481.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/481.png"), url('../img/psychiccard.png');}
+#pocket482.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/482.png"), url('../img/psychiccard.png');}
+#pocket483.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/483.png"), url('../img/metalcard.png');}
+#pocket484.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/484.png"), url('../img/watercard.png');}
+#pocket485.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/485.png"), url('../img/firecard.png');}
+#pocket486.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/486.png"), url('../img/colorlesscard.png');}
+#pocket487.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/487.png"), url('../img/psychiccard.png');}
+#pocket488.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/488.png"), url('../img/psychiccard.png');}
+#pocket489.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/489.png"), url('../img/watercard.png');}
+#pocket490.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/490.png"), url('../img/watercard.png');}
+#pocket491.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/491.png"), url('../img/darkcard.png');}
+#pocket492.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/492.png"), url('../img/leafcard.png');}
+#pocket493.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/493.png"), url('../img/colorlesscard.png');}
+#pocket494.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/494.png"), url('../img/psychiccard.png');}
+#pocket495.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/495.png"), url('../img/leafcard.png');}
+#pocket496.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/496.png"), url('../img/leafcard.png');}
+#pocket497.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/497.png"), url('../img/leafcard.png');}
+#pocket498.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/498.png"), url('../img/firecard.png');}
+#pocket499.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/499.png"), url('../img/firecard.png');}
+#pocket500.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/500.png"), url('../img/firecard.png');}
+#pocket501.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/501.png"), url('../img/watercard.png');}
+#pocket502.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/502.png"), url('../img/watercard.png');}
+#pocket503.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/503.png"), url('../img/watercard.png');}
+#pocket504.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/504.png"), url('../img/colorlesscard.png');}
+#pocket505.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/505.png"), url('../img/colorlesscard.png');}
+#pocket506.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/506.png"), url('../img/colorlesscard.png');}
+#pocket507.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/507.png"), url('../img/colorlesscard.png');}
+#pocket508.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/508.png"), url('../img/colorlesscard.png');}
+#pocket509.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/509.png"), url('../img/darkcard.png');}
+#pocket510.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/510.png"), url('../img/darkcard.png');}
+#pocket511.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/511.png"), url('../img/leafcard.png');}
+#pocket512.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/512.png"), url('../img/leafcard.png');}
+#pocket513.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/513.png"), url('../img/firecard.png');}
+#pocket514.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/514.png"), url('../img/firecard.png');}
+#pocket515.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/515.png"), url('../img/watercard.png');}
+#pocket516.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/516.png"), url('../img/watercard.png');}
+#pocket517.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/517.png"), url('../img/psychiccard.png');}
+#pocket518.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/518.png"), url('../img/psychiccard.png');}
+#pocket519.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/519.png"), url('../img/colorlesscard.png');}
+#pocket520.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/520.png"), url('../img/colorlesscard.png');}
+#pocket521.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/521.png"), url('../img/colorlesscard.png');}
+#pocket522.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/522.png"), url('../img/lightningcard.png');}
+#pocket523.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/523.png"), url('../img/lightningcard.png');}
+#pocket524.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/524.png"), url('../img/fightingcard.png');}
+#pocket525.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/525.png"), url('../img/fightingcard.png');}
+#pocket526.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/526.png"), url('../img/fightingcard.png');}
+#pocket527.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/527.png"), url('../img/psychiccard.png');}
+#pocket528.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/528.png"), url('../img/psychiccard.png');}
+#pocket529.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/529.png"), url('../img/fightingcard.png');}
+#pocket530.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/530.png"), url('../img/fightingcard.png');}
+#pocket531.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/531.png"), url('../img/colorlesscard.png');}
+#pocket532.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/532.png"), url('../img/fightingcard.png');}
+#pocket533.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/533.png"), url('../img/fightingcard.png');}
+#pocket534.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/534.png"), url('../img/fightingcard.png');}
+#pocket535.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/535.png"), url('../img/watercard.png');}
+#pocket536.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/536.png"), url('../img/watercard.png');}
+#pocket537.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/537.png"), url('../img/watercard.png');}
+#pocket538.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/538.png"), url('../img/fightingcard.png');}
+#pocket539.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/539.png"), url('../img/fightingcard.png');}
+#pocket540.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/540.png"), url('../img/leafcard.png');}
+#pocket541.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/541.png"), url('../img/leafcard.png');}
+#pocket542.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/542.png"), url('../img/leafcard.png');}
+#pocket543.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/543.png"), url('../img/leafcard.png');}
+#pocket544.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/544.png"), url('../img/leafcard.png');}
+#pocket545.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/545.png"), url('../img/leafcard.png');}
+#pocket546.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/546.png"), url('../img/leafcard.png');}
+#pocket547.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/547.png"), url('../img/leafcard.png');}
+#pocket548.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/548.png"), url('../img/leafcard.png');}
+#pocket549.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/549.png"), url('../img/leafcard.png');}
+#pocket550.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/550.png"), url('../img/watercard.png');}
+#pocket551.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/551.png"), url('../img/fightingcard.png');}
+#pocket552.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/552.png"), url('../img/fightingcard.png');}
+#pocket553.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/553.png"), url('../img/fightingcard.png');}
+#pocket554.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/554.png"), url('../img/firecard.png');}
+#pocket555.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/555.png"), url('../img/firecard.png');}
+#pocket556.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/556.png"), url('../img/leafcard.png');}
+#pocket557.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/557.png"), url('../img/leafcard.png');}
+#pocket558.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/558.png"), url('../img/leafcard.png');}
+#pocket559.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/559.png"), url('../img/darkcard.png');}
+#pocket560.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/560.png"), url('../img/darkcard.png');}
+#pocket561.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/561.png"), url('../img/psychiccard.png');}
+#pocket562.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/562.png"), url('../img/psychiccard.png');}
+#pocket563.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/563.png"), url('../img/psychiccard.png');}
+#pocket564.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/564.png"), url('../img/watercard.png');}
+#pocket565.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/565.png"), url('../img/watercard.png');}
+#pocket566.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/566.png"), url('../img/fightingcard.png');}
+#pocket567.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/567.png"), url('../img/fightingcard.png');}
+#pocket568.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/568.png"), url('../img/darkcard.png');}
+#pocket569.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/569.png"), url('../img/darkcard.png');}
+#pocket570.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/570.png"), url('../img/darkcard.png');}
+#pocket571.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/571.png"), url('../img/darkcard.png');}
+#pocket572.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/572.png"), url('../img/colorlesscard.png');}
+#pocket573.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/573.png"), url('../img/colorlesscard.png');}
+#pocket574.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/574.png"), url('../img/psychiccard.png');}
+#pocket575.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/575.png"), url('../img/psychiccard.png');}
+#pocket576.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/576.png"), url('../img/psychiccard.png');}
+#pocket577.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/577.png"), url('../img/psychiccard.png');}
+#pocket578.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/578.png"), url('../img/psychiccard.png');}
+#pocket579.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/579.png"), url('../img/psychiccard.png');}
+#pocket580.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/580.png"), url('../img/watercard.png');}
+#pocket581.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/581.png"), url('../img/watercard.png');}
+#pocket582.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/582.png"), url('../img/watercard.png');}
+#pocket583.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/583.png"), url('../img/watercard.png');}
+#pocket584.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/584.png"), url('../img/watercard.png');}
+#pocket585.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/585.png"), url('../img/colorlesscard.png');}
+#pocket586.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/586.png"), url('../img/colorlesscard.png');}
+#pocket587.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/587.png"), url('../img/lightningcard.png');}
+#pocket588.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/588.png"), url('../img/leafcard.png');}
+#pocket589.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/589.png"), url('../img/leafcard.png');}
+#pocket590.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/590.png"), url('../img/leafcard.png');}
+#pocket591.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/591.png"), url('../img/leafcard.png');}
+#pocket592.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/592.png"), url('../img/watercard.png');}
+#pocket593.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/593.png"), url('../img/watercard.png');}
+#pocket594.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/594.png"), url('../img/watercard.png');}
+#pocket595.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/595.png"), url('../img/leafcard.png');}
+#pocket596.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/596.png"), url('../img/leafcard.png');}
+#pocket597.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/597.png"), url('../img/leafcard.png');}
+#pocket598.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/598.png"), url('../img/leafcard.png');}
+#pocket599.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/599.png"), url('../img/metalcard.png');}
+#pocket600.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/600.png"), url('../img/metalcard.png');}
+#pocket601.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/601.png"), url('../img/metalcard.png');}
+#pocket602.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/602.png"), url('../img/lightningcard.png');}
+#pocket603.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/603.png"), url('../img/lightningcard.png');}
+#pocket604.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/604.png"), url('../img/lightningcard.png');}
+#pocket605.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/605.png"), url('../img/psychiccard.png');}
+#pocket606.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/606.png"), url('../img/psychiccard.png');}
+#pocket607.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/607.png"), url('../img/psychiccard.png');}
+#pocket608.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/608.png"), url('../img/psychiccard.png');}
+#pocket609.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/609.png"), url('../img/psychiccard.png');}
+#pocket610.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/610.png"), url('../img/dragoncard.png');}
+#pocket611.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/611.png"), url('../img/dragoncard.png');}
+#pocket612.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/612.png"), url('../img/dragoncard.png');}
+#pocket613.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/613.png"), url('../img/watercard.png');}
+#pocket614.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/614.png"), url('../img/watercard.png');}
+#pocket615.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/615.png"), url('../img/watercard.png');}
+#pocket616.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/616.png"), url('../img/leafcard.png');}
+#pocket617.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/617.png"), url('../img/leafcard.png');}
+#pocket618.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/618.png"), url('../img/fightingcard.png');}
+#pocket619.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/619.png"), url('../img/fightingcard.png');}
+#pocket620.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/620.png"), url('../img/fightingcard.png');}
+#pocket621.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/621.png"), url('../img/dragoncard.png');}
+#pocket622.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/622.png"), url('../img/fightingcard.png');}
+#pocket623.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/623.png"), url('../img/fightingcard.png');}
+#pocket624.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/624.png"), url('../img/darkcard.png');}
+#pocket625.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/625.png"), url('../img/darkcard.png');}
+#pocket626.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/626.png"), url('../img/colorlesscard.png');}
+#pocket627.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/627.png"), url('../img/colorlesscard.png');}
+#pocket628.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/628.png"), url('../img/colorlesscard.png');}
+#pocket629.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/629.png"), url('../img/darkcard.png');}
+#pocket630.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/630.png"), url('../img/darkcard.png');}
+#pocket631.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/631.png"), url('../img/firecard.png');}
+#pocket632.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/632.png"), url('../img/leafcard.png');}
+#pocket633.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/633.png"), url('../img/darkcard.png');}
+#pocket634.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/634.png"), url('../img/darkcard.png');}
+#pocket635.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/635.png"), url('../img/darkcard.png');}
+#pocket636.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/636.png"), url('../img/leafcard.png');}
+#pocket637.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/637.png"), url('../img/leafcard.png');}
+#pocket638.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/638.png"), url('../img/metalcard.png');}
+#pocket639.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/639.png"), url('../img/fightingcard.png');}
+#pocket640.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/640.png"), url('../img/leafcard.png');}
+#pocket641.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/641.png"), url('../img/colorlesscard.png');}
+#pocket642.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/642.png"), url('../img/lightningcard.png');}
+#pocket643.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/643.png"), url('../img/dragoncard.png');}
+#pocket644.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/644.png"), url('../img/dragoncard.png');}
+#pocket645.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/645.png"), url('../img/fightingcard.png');}
+#pocket646.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/646.png"), url('../img/dragoncard.png');}
+#pocket647.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/647.png"), url('../img/watercard.png');}
+#pocket648.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/648.png"), url('../img/colorlesscard.png');}
+#pocket649.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/649.png"), url('../img/leafcard.png');}
+#pocket650.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/650.png"), url('../img/leafcard.png');}
+#pocket651.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/651.png"), url('../img/leafcard.png');}
+#pocket652.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/652.png"), url('../img/leafcard.png');}
+#pocket653.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/653.png"), url('../img/firecard.png');}
+#pocket654.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/654.png"), url('../img/firecard.png');}
+#pocket655.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/655.png"), url('../img/firecard.png');}
+#pocket656.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/656.png"), url('../img/watercard.png');}
+#pocket657.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/657.png"), url('../img/watercard.png');}
+#pocket658.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/658.png"), url('../img/watercard.png');}
+#pocket659.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/659.png"), url('../img/colorlesscard.png');}
+#pocket660.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/660.png"), url('../img/colorlesscard.png');}
+#pocket661.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/661.png"), url('../img/colorlesscard.png');}
+#pocket662.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/662.png"), url('../img/firecard.png');}
+#pocket663.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/663.png"), url('../img/firecard.png');}
+#pocket664.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/664.png"), url('../img/leafcard.png');}
+#pocket665.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/665.png"), url('../img/leafcard.png');}
+#pocket666.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/666.png"), url('../img/leafcard.png');}
+#pocket667.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/667.png"), url('../img/firecard.png');}
+#pocket668.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/668.png"), url('../img/firecard.png');}
+#pocket669.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/669.png"), url('../img/psychiccard.png');}
+#pocket670.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/670.png"), url('../img/psychiccard.png');}
+#pocket671.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/671.png"), url('../img/psychiccard.png');}
+#pocket672.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/672.png"), url('../img/leafcard.png');}
+#pocket673.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/673.png"), url('../img/leafcard.png');}
+#pocket674.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/674.png"), url('../img/fightingcard.png');}
+#pocket675.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/675.png"), url('../img/fightingcard.png');}
+#pocket676.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/676.png"), url('../img/colorlesscard.png');}
+#pocket677.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/677.png"), url('../img/psychiccard.png');}
+#pocket678.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/678.png"), url('../img/psychiccard.png');}
+#pocket679.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/679.png"), url('../img/metalcard.png');}
+#pocket680.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/680.png"), url('../img/metalcard.png');}
+#pocket681.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/681.png"), url('../img/metalcard.png');}
+#pocket682.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/682.png"), url('../img/psychiccard.png');}
+#pocket683.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/683.png"), url('../img/psychiccard.png');}
+#pocket684.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/684.png"), url('../img/psychiccard.png');}
+#pocket685.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/685.png"), url('../img/psychiccard.png');}
+#pocket686.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/686.png"), url('../img/darkcard.png');}
+#pocket687.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/687.png"), url('../img/darkcard.png');}
+#pocket688.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/688.png"), url('../img/fightingcard.png');}
+#pocket689.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/689.png"), url('../img/fightingcard.png');}
+#pocket690.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/690.png"), url('../img/darkcard.png');}
+#pocket691.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/691.png"), url('../img/darkcard.png');}
+#pocket692.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/692.png"), url('../img/watercard.png');}
+#pocket693.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/693.png"), url('../img/watercard.png');}
+#pocket694.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/694.png"), url('../img/lightningcard.png');}
+#pocket695.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/695.png"), url('../img/lightningcard.png');}
+#pocket696.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/696.png"), url('../img/fightingcard.png');}
+#pocket697.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/697.png"), url('../img/fightingcard.png');}
+#pocket698.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/698.png"), url('../img/fightingcard.png');}
+#pocket699.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/699.png"), url('../img/fightingcard.png');}
+#pocket700.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/700.png"), url('../img/psychiccard.png');}
+#pocket701.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/701.png"), url('../img/fightingcard.png');}
+#pocket702.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/702.png"), url('../img/lightningcard.png');}
+#pocket703.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/703.png"), url('../img/fightingcard.png');}
+#pocket704.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/704.png"), url('../img/dragoncard.png');}
+#pocket705.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/705.png"), url('../img/dragoncard.png');}
+#pocket706.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/706.png"), url('../img/dragoncard.png');}
+#pocket707.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/707.png"), url('../img/metalcard.png');}
+#pocket708.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/708.png"), url('../img/psychiccard.png');}
+#pocket709.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/709.png"), url('../img/psychiccard.png');}
+#pocket710.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/710.png"), url('../img/psychiccard.png');}
+#pocket711.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/711.png"), url('../img/psychiccard.png');}
+#pocket712.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/712.png"), url('../img/watercard.png');}
+#pocket713.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/713.png"), url('../img/watercard.png');}
+#pocket714.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/714.png"), url('../img/colorlesscard.png');}
+#pocket715.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/715.png"), url('../img/colorlesscard.png');}
+#pocket716.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/716.png"), url('../img/psychiccard.png');}
+#pocket717.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/717.png"), url('../img/darkcard.png');}
+#pocket718.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/718.png"), url('../img/dragoncard.png');}
+#pocket719.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/719.png"), url('../img/fightingcard.png');}
+#pocket720.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/720.png"), url('../img/psychiccard.png');}
+#pocket721.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/721.png"), url('../img/firecard.png');}
+#pocket722.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/722.png"), url('../img/leafcard.png');}
+#pocket723.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/723.png"), url('../img/leafcard.png');}
+#pocket724.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/724.png"), url('../img/leafcard.png');}
+#pocket725.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/725.png"), url('../img/firecard.png');}
+#pocket726.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/726.png"), url('../img/firecard.png');}
+#pocket727.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/727.png"), url('../img/firecard.png');}
+#pocket728.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/728.png"), url('../img/watercard.png');}
+#pocket729.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/729.png"), url('../img/watercard.png');}
+#pocket730.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/730.png"), url('../img/watercard.png');}
+#pocket731.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/731.png"), url('../img/colorlesscard.png');}
+#pocket732.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/732.png"), url('../img/colorlesscard.png');}
+#pocket733.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/733.png"), url('../img/colorlesscard.png');}
+#pocket734.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/734.png"), url('../img/colorlesscard.png');}
+#pocket735.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/735.png"), url('../img/colorlesscard.png');}
+#pocket736.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/736.png"), url('../img/leafcard.png');}
+#pocket737.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/737.png"), url('../img/leafcard.png');}
+#pocket738.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/738.png"), url('../img/leafcard.png');}
+#pocket739.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/739.png"), url('../img/fightingcard.png');}
+#pocket740.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/740.png"), url('../img/fightingcard.png');}
+#pocket741.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/741.png"), url('../img/firecard.png');}
+#pocket742.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/742.png"), url('../img/leafcard.png');}
+#pocket743.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/743.png"), url('../img/leafcard.png');}
+#pocket744.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/744.png"), url('../img/fightingcard.png');}
+#pocket745.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/745.png"), url('../img/fightingcard.png');}
+#pocket746.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/746.png"), url('../img/watercard.png');}
+#pocket747.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/747.png"), url('../img/darkcard.png');}
+#pocket748.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/748.png"), url('../img/darkcard.png');}
+#pocket749.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/749.png"), url('../img/fightingcard.png');}
+#pocket750.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/750.png"), url('../img/fightingcard.png');}
+#pocket751.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/751.png"), url('../img/watercard.png');}
+#pocket752.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/752.png"), url('../img/watercard.png');}
+#pocket753.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/753.png"), url('../img/leafcard.png');}
+#pocket754.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/754.png"), url('../img/leafcard.png');}
+#pocket755.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/755.png"), url('../img/leafcard.png');}
+#pocket756.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/756.png"), url('../img/leafcard.png');}
+#pocket757.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/757.png"), url('../img/darkcard.png');}
+#pocket758.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/758.png"), url('../img/darkcard.png');}
+#pocket759.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/759.png"), url('../img/colorlesscard.png');}
+#pocket760.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/760.png"), url('../img/colorlesscard.png');}
+#pocket761.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/761.png"), url('../img/leafcard.png');}
+#pocket762.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/762.png"), url('../img/leafcard.png');}
+#pocket763.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/763.png"), url('../img/leafcard.png');}
+#pocket764.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/764.png"), url('../img/psychiccard.png');}
+#pocket765.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/765.png"), url('../img/colorlesscard.png');}
+#pocket766.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/766.png"), url('../img/fightingcard.png');}
+#pocket767.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/767.png"), url('../img/leafcard.png');}
+#pocket768.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/768.png"), url('../img/leafcard.png');}
+#pocket769.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/769.png"), url('../img/psychiccard.png');}
+#pocket770.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/770.png"), url('../img/psychiccard.png');}
+#pocket771.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/771.png"), url('../img/watercard.png');}
+#pocket772.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/772.png"), url('../img/colorlesscard.png');}
+#pocket773.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/773.png"), url('../img/colorlesscard.png');}
+#pocket774.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/774.png"), url('../img/fightingcard.png');}
+#pocket775.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/775.png"), url('../img/colorlesscard.png');}
+#pocket776.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/776.png"), url('../img/firecard.png');}
+#pocket777.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/777.png"), url('../img/lightningcard.png');}
+#pocket778.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/778.png"), url('../img/psychiccard.png');}
+#pocket779.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/779.png"), url('../img/watercard.png');}
+#pocket780.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/780.png"), url('../img/colorlesscard.png');}
+#pocket781.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/781.png"), url('../img/psychiccard.png');}
+#pocket782.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/782.png"), url('../img/dragoncard.png');}
+#pocket783.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/783.png"), url('../img/dragoncard.png');}
+#pocket784.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/784.png"), url('../img/dragoncard.png');}
+#pocket785.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/785.png"), url('../img/lightningcard.png');}
+#pocket786.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/786.png"), url('../img/psychiccard.png');}
+#pocket787.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/787.png"), url('../img/leafcard.png');}
+#pocket788.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/788.png"), url('../img/watercard.png');}
+#pocket789.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/789.png"), url('../img/psychiccard.png');}
+#pocket790.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/790.png"), url('../img/psychiccard.png');}
+#pocket791.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/791.png"), url('../img/psychiccard.png');}
+#pocket792.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/792.png"), url('../img/psychiccard.png');}
+#pocket793.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/793.png"), url('../img/fightingcard.png');}
+#pocket794.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/794.png"), url('../img/leafcard.png');}
+#pocket795.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/795.png"), url('../img/leafcard.png');}
+#pocket796.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/796.png"), url('../img/lightningcard.png');}
+#pocket797.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/797.png"), url('../img/metalcard.png');}
+#pocket798.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/798.png"), url('../img/leafcard.png');}
+#pocket799.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/799.png"), url('../img/darkcard.png');}
+#pocket800.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/800.png"), url('../img/psychiccard.png');}
+#pocket801.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/801.png"), url('../img/metalcard.png');}
+#pocket802.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/802.png"), url('../img/fightingcard.png');}
+#pocket803.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/803.png"), url('../img/darkcard.png');}
+#pocket804.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/804.png"), url('../img/darkcard.png');}
+#pocket805.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/805.png"), url('../img/fightingcard.png');}
+#pocket806.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/806.png"), url('../img/firecard.png');}
+#pocket807.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/807.png"), url('../img/lightningcard.png');}
+#pocket808.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/808.png"), url('../img/metalcard.png');}
+#pocket809.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/809.png"), url('../img/metalcard.png');}
+#pocket810.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/810.png"), url('../img/leafcard.png');}
+#pocket811.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/811.png"), url('../img/leafcard.png');}
+#pocket812.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/812.png"), url('../img/leafcard.png');}
+#pocket813.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/813.png"), url('../img/firecard.png');}
+#pocket814.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/814.png"), url('../img/firecard.png');}
+#pocket815.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/815.png"), url('../img/firecard.png');}
+#pocket816.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/816.png"), url('../img/watercard.png');}
+#pocket817.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/817.png"), url('../img/watercard.png');}
+#pocket818.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/818.png"), url('../img/watercard.png');}
+#pocket819.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/819.png"), url('../img/colorlesscard.png');}
+#pocket820.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/820.png"), url('../img/colorlesscard.png');}
+#pocket821.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/821.png"), url('../img/colorlesscard.png');}
+#pocket822.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/822.png"), url('../img/colorlesscard.png');}
+#pocket823.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/823.png"), url('../img/colorlesscard.png');}
+#pocket824.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/824.png"), url('../img/leafcard.png');}
+#pocket825.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/825.png"), url('../img/leafcard.png');}
+#pocket826.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/826.png"), url('../img/leafcard.png');}
+#pocket827.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/827.png"), url('../img/darkcard.png');}
+#pocket828.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/828.png"), url('../img/darkcard.png');}
+#pocket829.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/829.png"), url('../img/leafcard.png');}
+#pocket830.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/830.png"), url('../img/leafcard.png');}
+#pocket831.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/831.png"), url('../img/colorlesscard.png');}
+#pocket832.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/832.png"), url('../img/colorlesscard.png');}
+#pocket833.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/833.png"), url('../img/watercard.png');}
+#pocket834.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/834.png"), url('../img/watercard.png');}
+#pocket835.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/835.png"), url('../img/lightningcard.png');}
+#pocket836.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/836.png"), url('../img/lightningcard.png');}
+#pocket837.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/837.png"), url('../img/fightingcard.png');}
+#pocket838.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/838.png"), url('../img/fightingcard.png');}
+#pocket839.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/839.png"), url('../img/fightingcard.png');}
+#pocket840.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/840.png"), url('../img/leafcard.png');}
+#pocket841.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/841.png"), url('../img/leafcard.png');}
+#pocket842.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/842.png"), url('../img/leafcard.png');}
+#pocket843.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/843.png"), url('../img/fightingcard.png');}
+#pocket844.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/844.png"), url('../img/fightingcard.png');}
+#pocket845.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/845.png"), url('../img/colorlesscard.png');}
+#pocket846.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/846.png"), url('../img/watercard.png');}
+#pocket847.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/847.png"), url('../img/watercard.png');}
+#pocket848.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/848.png"), url('../img/lightningcard.png');}
+#pocket849.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/849.png"), url('../img/lightningcard.png');}
+#pocket850.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/850.png"), url('../img/firecard.png');}
+#pocket851.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/851.png"), url('../img/firecard.png');}
+#pocket852.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/852.png"), url('../img/fightingcard.png');}
+#pocket853.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/853.png"), url('../img/fightingcard.png');}
+#pocket854.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/854.png"), url('../img/psychiccard.png');}
+#pocket855.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/855.png"), url('../img/psychiccard.png');}
+#pocket856.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/856.png"), url('../img/psychiccard.png');}
+#pocket857.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/857.png"), url('../img/psychiccard.png');}
+#pocket858.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/858.png"), url('../img/psychiccard.png');}
+#pocket859.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/859.png"), url('../img/darkcard.png');}
+#pocket860.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/860.png"), url('../img/darkcard.png');}
+#pocket861.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/861.png"), url('../img/darkcard.png');}
+#pocket862.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/862.png"), url('../img/darkcard.png');}
+#pocket863.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/863.png"), url('../img/metalcard.png');}
+#pocket864.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/864.png"), url('../img/psychiccard.png');}
+#pocket865.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/865.png"), url('../img/fightingcard.png');}
+#pocket866.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/866.png"), url('../img/watercard.png');}
+#pocket867.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/867.png"), url('../img/fightingcard.png');}
+#pocket868.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/868.png"), url('../img/psychiccard.png');}
+#pocket869.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/869.png"), url('../img/psychiccard.png');}
+#pocket870.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/870.png"), url('../img/fightingcard.png');}
+#pocket871.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/871.png"), url('../img/lightningcard.png');}
+#pocket872.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/872.png"), url('../img/watercard.png');}
+#pocket873.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/873.png"), url('../img/watercard.png');}
+#pocket874.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/874.png"), url('../img/fightingcard.png');}
+#pocket875.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/875.png"), url('../img/watercard.png');}
+#pocket876.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/876.png"), url('../img/psychiccard.png');}
+#pocket877.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/877.png"), url('../img/lightningcard.png');}
+#pocket878.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/878.png"), url('../img/metalcard.png');}
+#pocket879.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/879.png"), url('../img/metalcard.png');}
+#pocket880.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/880.png"), url('../img/lightningcard.png');}
+#pocket881.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/881.png"), url('../img/lightningcard.png');}
+#pocket882.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/882.png"), url('../img/watercard.png');}
+#pocket883.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/883.png"), url('../img/watercard.png');}
+#pocket884.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/884.png"), url('../img/metalcard.png');}
+#pocket885.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/885.png"), url('../img/dragoncard.png');}
+#pocket886.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/886.png"), url('../img/dragoncard.png');}
+#pocket887.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/887.png"), url('../img/dragoncard.png');}
+#pocket888.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/888.png"), url('../img/psychiccard.png');}
+#pocket889.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/889.png"), url('../img/fightingcard.png');}
+#pocket890.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/890.png"), url('../img/darkcard.png');}
+#pocket891.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/891.png"), url('../img/fightingcard.png');}
+#pocket892.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/892.png"), url('../img/fightingcard.png');}
+#pocket893.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/893.png"), url('../img/darkcard.png');}
+#pocket894.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/894.png"), url('../img/lightningcard.png');}
+#pocket895.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/895.png"), url('../img/dragoncard.png');}
+#pocket896.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/896.png"), url('../img/watercard.png');}
+#pocket897.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/897.png"), url('../img/psychiccard.png');}
+#pocket898.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/898.png"), url('../img/psychiccard.png');}
+#pocket899.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/899.png"), url('../img/colorlesscard.png');}
+#pocket900.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/900.png"), url('../img/leafcard.png');}
+#pocket901.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/901.png"), url('../img/fightingcard.png');}
+#pocket902.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/902.png"), url('../img/watercard.png');}
+#pocket903.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/903.png"), url('../img/fightingcard.png');}
+#pocket904.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/904.png"), url('../img/darkcard.png');}
+#pocket905.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/905.png"), url('../img/psychiccard.png');}
+#pocket906.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/906.png"), url('../img/leafcard.png');}
+#pocket907.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/907.png"), url('../img/leafcard.png');}
+#pocket908.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/908.png"), url('../img/leafcard.png');}
+#pocket909.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/909.png"), url('../img/firecard.png');}
+#pocket910.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/910.png"), url('../img/firecard.png');}
+#pocket911.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/911.png"), url('../img/firecard.png');}
+#pocket912.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/912.png"), url('../img/watercard.png');}
+#pocket913.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/913.png"), url('../img/watercard.png');}
+#pocket914.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/914.png"), url('../img/watercard.png');}
+#pocket915.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/915.png"), url('../img/colorlesscard.png');}
+#pocket916.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/916.png"), url('../img/colorlesscard.png');}
+#pocket917.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/917.png"), url('../img/leafcard.png');}
+#pocket918.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/918.png"), url('../img/leafcard.png');}
+#pocket919.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/919.png"), url('../img/leafcard.png');}
+#pocket920.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/920.png"), url('../img/leafcard.png');}
+#pocket921.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/921.png"), url('../img/lightningcard.png');}
+#pocket922.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/922.png"), url('../img/lightningcard.png');}
+#pocket923.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/923.png"), url('../img/lightningcard.png');}
+#pocket924.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/924.png"), url('../img/colorlesscard.png');}
+#pocket925.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/925.png"), url('../img/colorlesscard.png');}
+#pocket926.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/926.png"), url('../img/psychiccard.png');}
+#pocket927.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/927.png"), url('../img/psychiccard.png');}
+#pocket928.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/928.png"), url('../img/leafcard.png');}
+#pocket929.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/929.png"), url('../img/leafcard.png');}
+#pocket930.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/930.png"), url('../img/leafcard.png');}
+#pocket931.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/931.png"), url('../img/colorlesscard.png');}
+#pocket932.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/932.png"), url('../img/fightingcard.png');}
+#pocket933.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/933.png"), url('../img/fightingcard.png');}
+#pocket934.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/934.png"), url('../img/fightingcard.png');}
+#pocket935.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/935.png"), url('../img/firecard.png');}
+#pocket936.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/936.png"), url('../img/firecard.png');}
+#pocket937.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/937.png"), url('../img/firecard.png');}
+#pocket938.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/938.png"), url('../img/lightningcard.png');}
+#pocket939.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/939.png"), url('../img/lightningcard.png');}
+#pocket940.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/940.png"), url('../img/lightningcard.png');}
+#pocket941.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/941.png"), url('../img/lightningcard.png');}
+#pocket942.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/942.png"), url('../img/darkcard.png');}
+#pocket943.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/943.png"), url('../img/darkcard.png');}
+#pocket944.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/944.png"), url('../img/darkcard.png');}
+#pocket945.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/945.png"), url('../img/darkcard.png');}
+#pocket946.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/946.png"), url('../img/leafcard.png');}
+#pocket947.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/947.png"), url('../img/leafcard.png');}
+#pocket948.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/948.png"), url('../img/fightingcard.png');}
+#pocket949.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/949.png"), url('../img/fightingcard.png');}
+#pocket950.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/950.png"), url('../img/fightingcard.png');}
+#pocket951.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/951.png"), url('../img/leafcard.png');}
+#pocket952.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/952.png"), url('../img/leafcard.png');}
+#pocket953.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/953.png"), url('../img/leafcard.png');}
+#pocket954.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/954.png"), url('../img/leafcard.png');}
+#pocket955.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/955.png"), url('../img/psychiccard.png');}
+#pocket956.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/956.png"), url('../img/psychiccard.png');}
+#pocket957.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/957.png"), url('../img/psychiccard.png');}
+#pocket958.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/958.png"), url('../img/psychiccard.png');}
+#pocket959.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/959.png"), url('../img/psychiccard.png');}
+#pocket960.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/960.png"), url('../img/watercard.png');}
+#pocket961.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/961.png"), url('../img/watercard.png');}
+#pocket962.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/962.png"), url('../img/colorlesscard.png');}
+#pocket963.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/963.png"), url('../img/watercard.png');}
+#pocket964.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/964.png"), url('../img/watercard.png');}
+#pocket965.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/965.png"), url('../img/metalcard.png');}
+#pocket966.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/966.png"), url('../img/metalcard.png');}
+#pocket967.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/967.png"), url('../img/dragoncard.png');}
+#pocket968.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/968.png"), url('../img/metalcard.png');}
+#pocket969.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/969.png"), url('../img/fightingcard.png');}
+#pocket970.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/970.png"), url('../img/fightingcard.png');}
+#pocket971.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/971.png"), url('../img/psychiccard.png');}
+#pocket972.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/972.png"), url('../img/psychiccard.png');}
+#pocket973.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/973.png"), url('../img/colorlesscard.png');}
+#pocket974.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/974.png"), url('../img/watercard.png');}
+#pocket975.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/975.png"), url('../img/watercard.png');}
+#pocket976.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/976.png"), url('../img/watercard.png');}
+#pocket977.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/977.png"), url('../img/watercard.png');}
+#pocket978.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/978.png"), url('../img/dragoncard.png');}
+#pocket979.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/979.png"), url('../img/fightingcard.png');}
+#pocket980.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/980.png"), url('../img/darkcard.png');}
+#pocket981.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/981.png"), url('../img/colorlesscard.png');}
+#pocket982.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/982.png"), url('../img/colorlesscard.png');}
+#pocket983.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/983.png"), url('../img/darkcard.png');}
+#pocket984.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/984.png"), url('../img/fightingcard.png');}
+#pocket985.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/985.png"), url('../img/psychiccard.png');}
+#pocket986.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/986.png"), url('../img/leafcard.png');}
+#pocket987.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/987.png"), url('../img/psychiccard.png');}
+#pocket988.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/988.png"), url('../img/leafcard.png');}
+#pocket989.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/989.png"), url('../img/lightningcard.png');}
+#pocket990.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/990.png"), url('../img/fightingcard.png');}
+#pocket991.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/991.png"), url('../img/watercard.png');}
+#pocket992.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/992.png"), url('../img/fightingcard.png');}
+#pocket993.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/993.png"), url('../img/darkcard.png');}
+#pocket994.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/994.png"), url('../img/firecard.png');}
+#pocket995.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/995.png"), url('../img/fightingcard.png');}
+#pocket996.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/996.png"), url('../img/dragoncard.png');}
+#pocket997.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/997.png"), url('../img/dragoncard.png');}
+#pocket998.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/998.png"), url('../img/dragoncard.png');}
+#pocket999.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/999.png"), url('../img/psychiccard.png');}
+#pocket1000.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/1000.png"), url('../img/metalcard.png');}
+#pocket1001.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/1001.png"), url('../img/darkcard.png');}
+#pocket1002.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/1002.png"), url('../img/darkcard.png');}
+#pocket1003.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/1003.png"), url('../img/darkcard.png');}
+#pocket1004.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/1004.png"), url('../img/darkcard.png');}
+#pocket1005.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/1005.png"), url('../img/dragoncard.png');}
+#pocket1006.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/1006.png"), url('../img/psychiccard.png');}
+#pocket1007.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/1007.png"), url('../img/fightingcard.png');}
+#pocket1008.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/1008.png"), url('../img/lightningcard.png');}
+#pocket1009.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/1009.png"), url('../img/watercard.png');}
+#pocket1010.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/1010.png"), url('../img/leafcard.png');}
+#pocket1011.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/1011.png"), url('../img/leafcard.png');}
+#pocket1012.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/1012.png"), url('../img/leafcard.png');}
+#pocket1013.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/1013.png"), url('../img/leafcard.png');}
+#pocket1014.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/1014.png"), url('../img/darkcard.png');}
+#pocket1015.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/1015.png"), url('../img/darkcard.png');}
+#pocket1016.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/1016.png"), url('../img/darkcard.png');}
+#pocket1017.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/1017.png"), url('../img/leafcard.png');}
+#pocket1018.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/1018.png"), url('../img/metalcard.png');}
+#pocket1019.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/1019.png"), url('../img/leafcard.png');}
+#pocket1020.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/1020.png"), url('../img/firecard.png');}
+#pocket1021.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/1021.png"), url('../img/lightningcard.png');}
+#pocket1022.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/1022.png"), url('../img/fightingcard.png');}
+#pocket1023.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/1023.png"), url('../img/metalcard.png');}
+#pocket1024.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/1024.png"), url('../img/colorlesscard.png');}
+#pocket1025.cardImg {background-image: url("https://www.serebii.net/pokedex-sv/icon/new/1025.png"), url('../img/darkcard.png');}
+    
