@@ -22,4 +22,5 @@ I used Google Gemini to help debug.
 Credits:
 https://youtu.be/73Pnj4MfhzI?si=Vsf0Gcy_UtyTPtkU
 https://youtu.be/0kD6ff2J3BQ?si=SyN5Wtrw6Y7wVlns
+https://www.etsy.com/listing/1791376450/xy-base-set-pokemon-binder-wexact-number
 Images created by The Pokémon Company
